@@ -6,12 +6,12 @@ const Sidebar = () => {
             <p>Add Logo Here</p>
             <ul>
                 <li>
-                    <Link className="link" to="/journals">
+                    <Link className="sidebar-link" to="/journals">
                         Journals
                     </Link>
                 </li>
                 <li>
-                    <Link className="link" to="/collections">
+                    <Link className="sidebar-link" to="/collections">
                         Collections
                     </Link>
                 </li>
