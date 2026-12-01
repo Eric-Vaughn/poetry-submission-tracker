@@ -1,9 +1,10 @@
 import "./App.css";
+import Sidebar from "./components/Sidebar";
 
 function App() {
 
     return <>
-      <p>Hello, LaunchCode!</p>
+      <Sidebar />
     </>;
 }
 
