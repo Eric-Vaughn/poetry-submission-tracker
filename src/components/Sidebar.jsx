@@ -1,8 +1,14 @@
+import { Link } from "react-router";
+
 const Sidebar = () => {
     return (
-        <div className="sidebar">
-            
-        </div>
+        <nav className="sidebar">
+            <p>Add Logo Here</p>
+            <ul>
+                <li><Link to="/journals">Journals</Link></li>
+                <li><Link to="/collections">Collections</Link></li>
+            </ul>
+        </nav>
     );
 };
 
