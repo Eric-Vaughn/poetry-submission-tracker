@@ -9,7 +9,10 @@ const Sidebar = () => {
                     <p>Add Logo Image Here</p>
                 </div>
                 <nav className="sidebar-nav">
-                    <Link className="nav-item active" to="/journals">
+                    <Link className="nav-item active" to="/home">
+                        Home
+                    </Link>
+                    <Link className="nav-item" to="/journals">
                         Journals
                     </Link>
                     <Link className="nav-item" to="/collections">
