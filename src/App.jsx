@@ -3,11 +3,14 @@ import JournalsPage from "./components/pages/journals/JournalsPage";
 import Sidebar from "./components/Sidebar";
 
 function App() {
-
-    return <>
-      <Sidebar />
-      <JournalsPage />
-    </>;
+    return (
+        <>
+            <div className="app-page">
+                <Sidebar />
+                <JournalsPage />
+            </div>
+        </>
+    );
 }
 
 export default App;
