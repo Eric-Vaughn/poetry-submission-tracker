@@ -1,0 +1,52 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 300px;
+    background-color: #fef;
+
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1rem;
+    border: 2px solid #959595;
+    height: 100vh;
+}
+
+.sidebar-logo {
+    width: 100%;
+    align-self: center;
+    border-radius: 12px; /* Rounds all four corners equally */
+    padding: 15px;
+    margin: 20px;
+    background-color: #edc8ff;
+
+    text-align: center; /* Temp, omit when .sidebar-logo contains an <img> */
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.nav-item {
+    border-radius: 12px;
+    padding: 15px;
+    color: black;
+    text-decoration: none;
+}
+
+.sidebar-nav .active {
+    background-color: #edc8ff;
+    font-weight: bold;
+}
