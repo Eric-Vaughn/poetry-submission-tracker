@@ -4,7 +4,7 @@
     padding: 0;
 }
 
-.sidebar {
+.sidebar-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -21,7 +21,7 @@
     background-color: #edc8ff;
 }
 
-.sidebar-list-container {
+.sidebar-nav {
     border: 2px solid #959595;
     margin: 20px;
 
