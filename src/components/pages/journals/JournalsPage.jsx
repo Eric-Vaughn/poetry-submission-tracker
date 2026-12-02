@@ -8,11 +8,11 @@ const JournalsPage = () => {
                     <th className="journals-table-header">Status</th>
                     <th className="journals-table-header">Reading period</th>
                 </tr>
-                <tr className="journals-table-entry">
-                    <td>Mock Journal Name!</td>
-                    <td>1</td>
-                    <td>Pending</td>
-                    <td>Sep 1 to Nov 30</td>
+                <tr className="journal-entry">
+                    <td className="journal-entry-name">Mock Journal Name!</td>
+                    <td className="journal-entry-times-published">1</td>
+                    <td className="journal-entry-status">Pending</td>
+                    <td className="journal-entry-reading-period">Sep 1 to Nov 30</td>
                 </tr>
             </table>
         </main>
