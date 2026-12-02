@@ -1,3 +1,4 @@
+import "./journals.css";
 import JournalEntryMock from "../../../mocks/JournalEntryMock";
 
 const JournalsPage = () => {

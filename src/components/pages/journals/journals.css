@@ -1,0 +1,18 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+.journals-table {
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.journals-table-header-row {
+    background-color: #eee;
+}
+
+.journal-name {
+    padding: 10px;
+}
