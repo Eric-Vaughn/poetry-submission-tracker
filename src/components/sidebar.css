@@ -6,15 +6,36 @@
 
 .sidebar-container {
     display: flex;
+    min-height: 100vh;
+}
+
+/*
+.sidebar-container {
+    display: flex;
     flex-direction: column;
     align-items: center;
     border: 2px solid #959595;
     text-align: center;
     background-color: #fef;
 }
+*/
+
+.sidebar {
+    width: 250px;
+    background-color: #fef;
+    
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    border: 2px solid #959595;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+}
 
 .sidebar-logo {
-    width: 250px;
+    align-self: center;
     border-radius: 12px; /* Rounds all four corners equally */
     padding: 15px;
     margin: 20px;
@@ -22,8 +43,20 @@
 }
 
 .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     border: 2px solid #959595;
     margin: 20px;
 
     text-align: left;
+}
+
+.sidebar-nav Link:link {
+    color: black;
+}
+
+.sidebar-nav .active {
+    background-color: #edc8ff;
+    font-weight: bold;
 }
