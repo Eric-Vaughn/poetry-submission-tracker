@@ -1,4 +1,4 @@
-const JournalEntry = () => {
+const JournalEntryMock = () => {
     return (
         <tr className="journal-entry">
             <td className="journal-entry journal-name">Mock Journal Name!</td>
@@ -11,4 +11,4 @@ const JournalEntry = () => {
     );
 };
 
-export default JournalEntry.mock;
+export default JournalEntryMock;
