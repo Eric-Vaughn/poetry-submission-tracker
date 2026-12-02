@@ -1,3 +1,4 @@
+import "./sidebar.css";
 import { Link } from "react-router";
 
 const Sidebar = () => {
