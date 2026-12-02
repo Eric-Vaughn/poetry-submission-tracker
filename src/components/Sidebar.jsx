@@ -7,18 +7,20 @@ const Sidebar = () => {
             <div className="sidebar-logo">
                 <p>Add Logo Image Here</p>
             </div>
-            <ul className="sidebar-list">
-                <li>
-                    <Link className="sidebar-link" to="/journals">
-                        Journals
-                    </Link>
-                </li>
-                <li>
-                    <Link className="sidebar-link" to="/collections">
-                        Collections
-                    </Link>
-                </li>
-            </ul>
+            <div className="sidebar-list-container">
+                <ul className="sidebar-list">
+                    <li>
+                        <Link className="sidebar-link" to="/journals">
+                            Journals
+                        </Link>
+                    </li>
+                    <li>
+                        <Link className="sidebar-link" to="/collections">
+                            Collections
+                        </Link>
+                    </li>
+                </ul>
+            </div>
         </nav>
     );
 };
