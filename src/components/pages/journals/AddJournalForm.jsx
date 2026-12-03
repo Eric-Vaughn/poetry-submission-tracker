@@ -43,6 +43,7 @@ const AddJournalForm = ({ handleCloseForm }) => {
             handleCloseForm();
         }
     };
+    
     return (
         <>
             <h3>Add a new Journal</h3>

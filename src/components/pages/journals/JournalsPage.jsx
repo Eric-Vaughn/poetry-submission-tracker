@@ -1,21 +1,30 @@
+import { useState } from "react";
 import "./journals.css";
 import Button from "../../forms/input/Button";
+import AddJournalForm from "./AddJournalForm";
 import JournalEntryMock from "../../../mocks/JournalEntryMock";
 
 const JournalsPage = () => {
-    const handleAddButton = () => {
-        // TODO: Open Add Journal form
-    }
+    const [openForm, setOpenForm] = useState(false);
+
+    const handleToggleForm = () => {
+        setOpenForm((prevOpenForm) => !prevOpenForm);
+    };
 
     return (
         <main>
-            <Button
-                id="add-journal"
-                type="button"
-                text="Add"
-                onClick={handleAddButton}
-                classes="new-button add-journal-button"
-            />
+            {openForm ? (
+                <AddJournalForm handleCloseForm={handleToggleForm} />
+            ) : (
+                <Button
+                    id="add-journal"
+                    type="button"
+                    text="Add"
+                    handleClick={handleToggleForm}
+                    classes="new-button add-journal-button"
+                />
+            )}
+            
             <div className="journals-page">
                 <table className="journals-table">
                     <thead>
