@@ -1,14 +1,19 @@
 import "./journals.css";
-import JournalEntryMock from "../../../mocks/JournalEntryMock";
 import Button from "../../forms/input/Button";
+import JournalEntryMock from "../../../mocks/JournalEntryMock";
 
 const JournalsPage = () => {
+    const handleAddButton = () => {
+        // TODO: Open Add Journal form
+    }
+
     return (
         <main>
             <Button
                 id="add-journal"
                 type="button"
                 text="Add"
+                onClick={handleAddButton}
                 classes="new-button add-journal-button"
             />
             <div className="journals-page">
