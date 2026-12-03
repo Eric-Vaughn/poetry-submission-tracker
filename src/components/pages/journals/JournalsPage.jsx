@@ -1,28 +1,39 @@
 import "./journals.css";
 import JournalEntryMock from "../../../mocks/JournalEntryMock";
+import Button from "../../forms/input/Button";
 
 const JournalsPage = () => {
     return (
         <main>
+            <Button
+                id="add-journal"
+                type="button"
+                text="Add"
+                classes="new-button add-journal-button"
+            />
             <div className="journals-page">
                 <table className="journals-table">
-                    <tr className="journals-table-header-row">
-                        <th className="journals-table-header journal-name">
-                            Journal
-                        </th>
-                        <th className="journals-table-header journal-times-published">
-                            Times published
-                        </th>
-                        <th className="journals-table-header journal-status">
-                            Status
-                        </th>
-                        <th className="journals-table-header journal-reading-period">
-                            Reading period
-                        </th>
-                    </tr>
-                    <JournalEntryMock />
-                    <JournalEntryMock />
-                    <JournalEntryMock />
+                    <thead>
+                        <tr className="journals-table-header-row">
+                            <th className="journals-table-header journal-name">
+                                Journal
+                            </th>
+                            <th className="journals-table-header journal-times-published">
+                                Times published
+                            </th>
+                            <th className="journals-table-header journal-status">
+                                Status
+                            </th>
+                            <th className="journals-table-header journal-reading-period">
+                                Reading period
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <JournalEntryMock />
+                        <JournalEntryMock />
+                        <JournalEntryMock />
+                    </tbody>
                 </table>
             </div>
         </main>
