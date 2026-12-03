@@ -1,4 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import FormItem from "../../forms/FormItem";
+import Input from "../../forms/input/Input";
+import InputErrorMessage from "../../forms/input/InputErrorMessage";
+import Button from "../../forms/input/Button";
 
 const defaultData = {
     journalName: "",
@@ -9,13 +13,16 @@ const defaultData = {
 
 const errorMessages = {
     journalNameRequired: "Journal name is required.",
-    statusRequired: "Status is required.",
+    statusRequired:
+        'Status must be one of the following: "Open, Closed, or Submitted".',
     readingPeriodRequired: "Reading period is required.",
 };
 
 const AddJournalForm = ({ handleCloseForm }) => {
     const [data, setData] = useState({ ...defaultData });
     const [hasErrors, setHasErrors] = useState(false);
+
+    const inputRef = useRef(null);
 
     const isStatusValid = () => {
         return (
@@ -28,6 +35,7 @@ const AddJournalForm = ({ handleCloseForm }) => {
     const isValid = () => {
         return (
             data.journalName.trim() !== "" &&
+            Number.isFinite(data.timesPublished) &&
             Number(data.timesPublished) >= 0 &&
             isStatusValid() &&
             data.readingPeriod.trim() !== ""
@@ -43,11 +51,85 @@ const AddJournalForm = ({ handleCloseForm }) => {
             handleCloseForm();
         }
     };
-    
+
+    const handleFormDataChange = (domEvent) => {
+        const { id, value } = domEvent.target;
+        setData((prevData) => ({
+            ...prevData,
+            [id]: value,
+        }));
+    };
+
     return (
         <>
             <h3>Add a new Journal</h3>
-            <form className="add-journal-form" onSubmit={handleSubmit}></form>
+            <form className="add-journal-form" onSubmit={handleSubmit}>
+                <FormItem classes="journal-name">
+                    <Input
+                        id="journalName"
+                        text="Journal Name"
+                        value={data.journalName}
+                        ref={inputRef}
+                        required={true}
+                        handleChange={handleFormDataChange}
+                    />
+                    <InputErrorMessage
+                        hasError={hasErrors && data.journalName === ""}
+                        message={errorMessages["journalNameRequired"]}
+                    />
+                </FormItem>
+
+                <FormItem classes="times-published">
+                    <Input
+                        id="timesPublished"
+                        text="Times Published"
+                        value={data.timesPublished}
+                        handleChange={handleFormDataChange}
+                    />
+                </FormItem>
+
+                <FormItem classes="journal-status">
+                    <Input
+                        id="status"
+                        text="Status"
+                        value={data.status}
+                        required={true}
+                        handleChange={handleFormDataChange}
+                    />
+                    <InputErrorMessage
+                        hasError={hasErrors && !isStatusValid()}
+                        message={errorMessages["statusRequired"]}
+                    />
+                </FormItem>
+
+                {/* // TODO: Convert reading period into a calander-range input */}
+                <FormItem classes="journal-reading-period">
+                    <Input
+                        id="readingPeriod"
+                        text="Reading Period"
+                        value={data.readingPeriod}
+                        required={true}
+                        handleChange={handleFormDataChange}
+                    />
+                    <InputErrorMessage
+                        hasError={hasErrors && data.readingPeriod === ""}
+                        message={errorMessages["readingPeriodRequired"]}
+                    />
+                </FormItem>
+                <Button
+                    id="journal-cancel-button"
+                    type="button"
+                    text="Cancel"
+                    classes="cancel journal-cancel-button"
+                    handleClick={handleCloseForm}
+                />
+                <Button
+                    id="journal-submit-button"
+                    type="submit"
+                    text="Submit"
+                    classes="journal-submit-button"
+                />
+            </form>
         </>
     );
 };
