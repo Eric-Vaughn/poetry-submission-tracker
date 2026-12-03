@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const defaultData = {
     journalName: "",
     timesPublished: 0,
@@ -5,8 +7,15 @@ const defaultData = {
     readingPeriod: "",
 };
 
+const errorMessages = {
+    journalNameRequired: "Journal name is required.",
+    statusRequired: "Status is required.",
+    readingPeriodRequired: "Reading period is required.",
+};
+
 const AddJournalForm = ({ handleCloseForm }) => {
     const [data, setData] = useState({ ...defaultData });
+    const [hasErrors, setHasErrors] = useState(false);
 
     const isStatusValid = () => {
         return (
