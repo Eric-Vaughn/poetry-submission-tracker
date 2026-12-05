@@ -38,25 +38,33 @@ const AddJournalForm = ({
         );
     };
 
-    const isValid = () => {
+    const isValid = (payload) => {
         return (
-            data.name.trim() !== "" &&
-            Number.isFinite(data.timesPublished) &&
-            data.timesPublished >= 0 &&
+            payload.name.trim() !== "" &&
+            Number.isFinite(payload.timesPublished) &&
+            payload.timesPublished >= 0 &&
             isStatusValid() &&
-            data.readingPeriod.trim() !== ""
+            payload.readingPeriod.trim() !== ""
         );
     };
 
     const handleSubmit = (domEvent) => {
         domEvent.preventDefault();
-        if (!isValid()) {
+
+        // <input> makes everything a string,
+        // so we need to make our numbers into numbers again
+        const payload = {
+            ...data,
+            timesPublished: Number(data.timesPublished)
+        };
+
+        if (!isValid(payload)) {
             setHasErrors(true);
         } else {
             // TODO: Submit data to the back-end and save it
 
-            data.id = currentJournalId;
-            makeNewJournal(data);
+            payload.id = currentJournalId;
+            makeNewJournal(payload);
 
             handleCloseForm();
         }
