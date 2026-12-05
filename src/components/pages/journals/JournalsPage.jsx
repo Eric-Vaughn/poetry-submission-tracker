@@ -11,7 +11,7 @@ let userCreatedJournals = [];
 const JournalsPage = () => {
     const [openForm, setOpenForm] = useState(false);
     const [newJournal, setNewJournal] = useState(null);
-    const [currentJournalId, setCurrentJournalId] = useState(0);
+    const [currentJournalId, setCurrentJournalId] = useState(3);
 
     useEffect(() => {
         if (newJournal !== null) {
@@ -29,7 +29,11 @@ const JournalsPage = () => {
     return (
         <main>
             {openForm ? (
-                <AddJournalForm handleCloseForm={handleToggleForm} makeNewJournal={setNewJournal} currentJournalId={currentJournalId}/>
+                <AddJournalForm
+                    handleCloseForm={handleToggleForm}
+                    makeNewJournal={setNewJournal}
+                    currentJournalId={currentJournalId}
+                />
             ) : (
                 <Button
                     id="add-journal"
@@ -60,6 +64,11 @@ const JournalsPage = () => {
                     </thead>
                     <tbody>
                         <JournalList journals={mockListOfJournals} />
+                        {userCreatedJournals ? (
+                            <JournalList journals={userCreatedJournals} />
+                        ) : (
+                            <></>
+                        )}
                     </tbody>
                 </table>
             </div>
