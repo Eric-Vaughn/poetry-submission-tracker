@@ -11,7 +11,7 @@ let userCreatedJournals = [];
 const JournalsPage = () => {
     const [openForm, setOpenForm] = useState(false);
     const [newJournal, setNewJournal] = useState(null);
-    const [currentJournalId, setCurrentJournalId] = useState(3);
+    const [currentJournalId, setCurrentJournalId] = useState(mockListOfJournals.length); // NOTE: replace mock list with future data base's list
 
     useEffect(() => {
         if (newJournal !== null) {
