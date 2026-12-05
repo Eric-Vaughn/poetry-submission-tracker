@@ -16,15 +16,16 @@ const JournalsPage = () => {
     };
 
     const genAllJournals = (journals) => {
-        for (let journal in journals) {
+        return journals.map((journal) => (
             <Journal
+                key={journal.id}
                 id={journal.id}
                 name={journal.name}
                 timesPublished={journal.timesPublished}
                 status={journal.status}
                 readingPeriod={journal.readingPeriod}
-            />;
-        }
+            />
+        ));
     };
 
     return (
@@ -59,7 +60,7 @@ const JournalsPage = () => {
                             </th>
                         </tr>
                     </thead>
-                    <tbody>{}</tbody>
+                    <tbody>{genAllJournals(listOfJournals)}</tbody>
                 </table>
             </div>
         </main>
