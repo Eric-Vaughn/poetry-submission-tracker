@@ -2,9 +2,7 @@ import { useState } from "react";
 import "./journals.css";
 import Button from "../../forms/input/Button";
 import AddJournalForm from "./AddJournalForm";
-import JournalEntryMock from "../../../mocks/JournalEntryMock";
 import mockJournalsObject from "../../../mocks/JournalEntryMocks.json";
-import Journal from "./Journal";
 import JournalList from "./JournalList";
 
 const mockListOfJournals = Object.values(mockJournalsObject);
