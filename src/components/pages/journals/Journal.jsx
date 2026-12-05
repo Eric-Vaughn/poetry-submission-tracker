@@ -5,7 +5,7 @@ const Journal = ({ id, name, timesPublished, status, readingPeriod }) => {
         statusLowerCase.charAt(0).toUpperCase() + statusLowerCase.slice(1);
 
     return (
-        <tr className="journal-entry" key={id}>
+        <tr className="journal-entry">
             <td className="journal-entry journal-name">{name}</td>
             <td className="journal-entry journal-times-published">
                 {timesPublished}
