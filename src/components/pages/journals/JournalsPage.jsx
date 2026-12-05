@@ -4,14 +4,27 @@ import Button from "../../forms/input/Button";
 import AddJournalForm from "./AddJournalForm";
 import JournalEntryMock from "../../../mocks/JournalEntryMock";
 import mockJournalsObject from "../../../mocks/JournalEntryMocks.json";
+import Journal from "./Journal";
 
-const listOfJournalObjects = Object.values(mockJournalsObject);
+let listOfJournals = Object.values(mockJournalsObject);
 
 const JournalsPage = () => {
     const [openForm, setOpenForm] = useState(false);
 
     const handleToggleForm = () => {
         setOpenForm((prevOpenForm) => !prevOpenForm);
+    };
+
+    const genAllJournals = (journals) => {
+        for (let journal in journals) {
+            <Journal
+                id={journal.id}
+                name={journal.name}
+                timesPublished={journal.timesPublished}
+                status={journal.status}
+                readingPeriod={journal.readingPeriod}
+            />;
+        }
     };
 
     return (
@@ -27,7 +40,7 @@ const JournalsPage = () => {
                     classes="new-button add-journal-button"
                 />
             )}
-            
+
             <div className="journals-page">
                 <table className="journals-table">
                     <thead>
@@ -46,11 +59,7 @@ const JournalsPage = () => {
                             </th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <JournalEntryMock />
-                        <JournalEntryMock />
-                        <JournalEntryMock />
-                    </tbody>
+                    <tbody>{}</tbody>
                 </table>
             </div>
         </main>
