@@ -5,27 +5,15 @@ import AddJournalForm from "./AddJournalForm";
 import JournalEntryMock from "../../../mocks/JournalEntryMock";
 import mockJournalsObject from "../../../mocks/JournalEntryMocks.json";
 import Journal from "./Journal";
+import JournalList from "./JournalList";
 
-let listOfJournals = Object.values(mockJournalsObject);
+const mockListOfJournals = Object.values(mockJournalsObject);
 
 const JournalsPage = () => {
     const [openForm, setOpenForm] = useState(false);
 
     const handleToggleForm = () => {
         setOpenForm((prevOpenForm) => !prevOpenForm);
-    };
-
-    const genAllJournals = (journals) => {
-        return journals.map((journal) => (
-            <Journal
-                key={journal.id}
-                id={journal.id}
-                name={journal.name}
-                timesPublished={journal.timesPublished}
-                status={journal.status}
-                readingPeriod={journal.readingPeriod}
-            />
-        ));
     };
 
     return (
@@ -60,7 +48,9 @@ const JournalsPage = () => {
                             </th>
                         </tr>
                     </thead>
-                    <tbody>{genAllJournals(listOfJournals)}</tbody>
+                    <tbody>
+                        <JournalList journals={mockListOfJournals} />
+                    </tbody>
                 </table>
             </div>
         </main>
