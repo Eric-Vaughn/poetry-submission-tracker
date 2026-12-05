@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./journals.css";
 import Button from "../../forms/input/Button";
 import AddJournalForm from "./AddJournalForm";
@@ -6,9 +6,21 @@ import mockJournalsObject from "../../../mocks/JournalEntryMocks.json";
 import JournalList from "./JournalList";
 
 const mockListOfJournals = Object.values(mockJournalsObject);
+let userCreatedJournals = [];
 
 const JournalsPage = () => {
     const [openForm, setOpenForm] = useState(false);
+    const [newJournal, setNewJournal] = useState(null);
+    const [currentJournalId, setCurrentJournalId] = useState(0);
+
+    useEffect(() => {
+        if (newJournal !== null) {
+            userCreatedJournals.push(newJournal);
+
+            setNewJournal(null);
+            setCurrentJournalId(currentJournalId + 1);
+        }
+    }, [newJournal]);
 
     const handleToggleForm = () => {
         setOpenForm((prevOpenForm) => !prevOpenForm);
@@ -17,7 +29,7 @@ const JournalsPage = () => {
     return (
         <main>
             {openForm ? (
-                <AddJournalForm handleCloseForm={handleToggleForm} />
+                <AddJournalForm handleCloseForm={handleToggleForm} makeNewJournal={setNewJournal} currentJournalId={currentJournalId}/>
             ) : (
                 <Button
                     id="add-journal"

@@ -1,4 +1,4 @@
-const Journal = ({ id, name, timesPublished, status, readingPeriod }) => {
+const Journal = ({ name, timesPublished, status, readingPeriod }) => {
     const statusLowerCase = status.trim().toLowerCase();
 
     const capitalizedStatus =

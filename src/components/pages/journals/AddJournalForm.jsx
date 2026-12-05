@@ -5,6 +5,7 @@ import InputErrorMessage from "../../forms/input/InputErrorMessage";
 import Button from "../../forms/input/Button";
 
 const defaultData = {
+    id: null,
     journalName: "",
     timesPublished: 0,
     status: "",
@@ -18,7 +19,7 @@ const errorMessages = {
     readingPeriodRequired: "Reading period is required.",
 };
 
-const AddJournalForm = ({ handleCloseForm }) => {
+const AddJournalForm = ({ handleCloseForm, makeNewJournal, currentJournalId }) => {
     const [data, setData] = useState({ ...defaultData });
     const [hasErrors, setHasErrors] = useState(false);
 
@@ -26,8 +27,8 @@ const AddJournalForm = ({ handleCloseForm }) => {
 
     const isStatusValid = () => {
         return (
-            data.status.toLowerCase() === "open" &&
-            data.status.toLowerCase() === "closed" &&
+            data.status.toLowerCase() === "open" ||
+            data.status.toLowerCase() === "closed" ||
             data.status.toLowerCase() === "submitted"
         );
     };
@@ -48,6 +49,10 @@ const AddJournalForm = ({ handleCloseForm }) => {
             setHasErrors(true);
         } else {
             // TODO: Submit data to the back-end and save it
+
+            data.id = currentJournalId;
+            makeNewJournal(data);
+
             handleCloseForm();
         }
     };
