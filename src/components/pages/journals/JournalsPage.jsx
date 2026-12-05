@@ -3,6 +3,9 @@ import "./journals.css";
 import Button from "../../forms/input/Button";
 import AddJournalForm from "./AddJournalForm";
 import JournalEntryMock from "../../../mocks/JournalEntryMock";
+import mockJournalsObject from "../../../mocks/JournalEntryMocks.json";
+
+const listOfJournalObjects = Object.values(mockJournalsObject);
 
 const JournalsPage = () => {
     const [openForm, setOpenForm] = useState(false);
