@@ -6,7 +6,7 @@ import Button from "../../forms/input/Button";
 
 const defaultData = {
     id: null,
-    journalName: "",
+    name: "",
     timesPublished: 0,
     status: "",
     readingPeriod: "",
@@ -17,9 +17,14 @@ const errorMessages = {
     statusRequired:
         'Status must be one of the following: "Open, Closed, or Submitted".',
     readingPeriodRequired: "Reading period is required.",
+    timesPublishedNonnegative: "Times published cannot be a negative number.",
 };
 
-const AddJournalForm = ({ handleCloseForm, makeNewJournal, currentJournalId }) => {
+const AddJournalForm = ({
+    handleCloseForm,
+    makeNewJournal,
+    currentJournalId,
+}) => {
     const [data, setData] = useState({ ...defaultData });
     const [hasErrors, setHasErrors] = useState(false);
 
@@ -35,9 +40,9 @@ const AddJournalForm = ({ handleCloseForm, makeNewJournal, currentJournalId }) =
 
     const isValid = () => {
         return (
-            data.journalName.trim() !== "" &&
+            data.name.trim() !== "" &&
             Number.isFinite(data.timesPublished) &&
-            Number(data.timesPublished) >= 0 &&
+            data.timesPublished >= 0 &&
             isStatusValid() &&
             data.readingPeriod.trim() !== ""
         );
@@ -71,15 +76,15 @@ const AddJournalForm = ({ handleCloseForm, makeNewJournal, currentJournalId }) =
             <form className="add-journal-form" onSubmit={handleSubmit}>
                 <FormItem classes="journal-name">
                     <Input
-                        id="journalName"
+                        id="name"
                         text="Journal Name"
-                        value={data.journalName}
+                        value={data.name}
                         ref={inputRef}
                         required={true}
                         handleChange={handleFormDataChange}
                     />
                     <InputErrorMessage
-                        hasError={hasErrors && data.journalName === ""}
+                        hasError={hasErrors && data.name === ""}
                         message={errorMessages["journalNameRequired"]}
                     />
                 </FormItem>
@@ -90,6 +95,10 @@ const AddJournalForm = ({ handleCloseForm, makeNewJournal, currentJournalId }) =
                         text="Times Published"
                         value={data.timesPublished}
                         handleChange={handleFormDataChange}
+                    />
+                    <InputErrorMessage
+                        hasError={hasErrors && !(data.timesPublished >= 0)}
+                        message={errorMessages["timesPublishedNonnegative"]}
                     />
                 </FormItem>
 
