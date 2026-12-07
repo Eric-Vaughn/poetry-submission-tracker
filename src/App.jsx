@@ -11,7 +11,10 @@ function App() {
                 <Sidebar />
                 <Routes>
                     <Route path="/journals" element={<JournalsPage />} />
-                    <Route path="/journals/details/:journalId" element={<JournalDetailsPage/>} />
+                    <Route
+                        path="/journals/details/:id"
+                        element={<JournalDetailsPage />}
+                    />
 
                     <Route path="*" element={<Navigate to="/home" />} />
                 </Routes>
