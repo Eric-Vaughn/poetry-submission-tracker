@@ -1,12 +1,14 @@
+import { Link } from "react-router";
+
 const Journal = ({ name, timesPublished, status, readingPeriod }) => {
     const statusLowerCase = status.trim().toLowerCase();
-
     const capitalizedStatus =
         statusLowerCase.charAt(0).toUpperCase() + statusLowerCase.slice(1);
 
     return (
         <tr className="journal-entry">
-            <td className="journal-entry journal-name">{name}</td>
+            <td className="journal-entry journal-name">
+                <Link to={`/journals/${name}`}>{name}</Link></td>
             <td className="journal-entry journal-times-published">
                 {timesPublished}
             </td>
