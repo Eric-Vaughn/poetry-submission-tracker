@@ -1,3 +1,4 @@
+import "./journals.css";
 import { Link } from "react-router";
 
 const Journal = ({ name, timesPublished, status, readingPeriod }) => {
@@ -8,7 +9,7 @@ const Journal = ({ name, timesPublished, status, readingPeriod }) => {
     return (
         <tr className="journal-entry">
             <td className="journal-entry journal-name">
-                <Link to={`/journals/${name}`}>{name}</Link></td>
+                <Link to={`/journals/${name}`} className="journal-details-link">{name}</Link></td>
             <td className="journal-entry journal-times-published">
                 {timesPublished}
             </td>
