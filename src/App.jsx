@@ -3,14 +3,17 @@ import "./App.css";
 import JournalsPage from "./components/pages/journals/JournalsPage";
 import Sidebar from "./components/Sidebar";
 import JournalDetailsPage from "./components/pages/journals/JournalDetailsPage";
+import mockJournalsObject from "./mocks/JournalEntryMocks.json";
 
 function App() {
+    const mockListOfJournals = Object.values(mockJournalsObject);
+
     return (
         <>
             <div className="app-page">
                 <Sidebar />
                 <Routes>
-                    <Route path="/journals" element={<JournalsPage />} />
+                    <Route path="/journals" element={<JournalsPage journalList={mockListOfJournals} />} />
                     <Route
                         path="/journals/details/:id"
                         element={<JournalDetailsPage />}

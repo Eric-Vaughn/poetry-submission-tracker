@@ -2,20 +2,18 @@ import { useEffect, useState } from "react";
 import "./journals.css";
 import Button from "../../forms/input/Button";
 import AddJournalForm from "./AddJournalForm";
-import mockJournalsObject from "../../../mocks/JournalEntryMocks.json";
 import JournalList from "./JournalList";
 
-const mockListOfJournals = Object.values(mockJournalsObject);
-let userCreatedJournals = [];
-
-const JournalsPage = () => {
+const JournalsPage = ({ journalList }) => {
     const [openForm, setOpenForm] = useState(false);
     const [newJournal, setNewJournal] = useState(null);
-    const [currentJournalId, setCurrentJournalId] = useState(mockListOfJournals.length); // NOTE: replace mock list with future data base's list
+    const [currentJournalId, setCurrentJournalId] = useState(
+        journalList.length,
+    ); // NOTE: replace mock list with future data base's list
 
     useEffect(() => {
         if (newJournal !== null) {
-            userCreatedJournals.push(newJournal);
+            journalList.push(newJournal);
 
             setNewJournal(null);
             setCurrentJournalId(currentJournalId + 1);
@@ -63,12 +61,7 @@ const JournalsPage = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        <JournalList journals={mockListOfJournals} />
-                        {userCreatedJournals ? (
-                            <JournalList journals={userCreatedJournals} />
-                        ) : (
-                            <></>
-                        )}
+                        <JournalList journals={journalList} />
                     </tbody>
                 </table>
             </div>
