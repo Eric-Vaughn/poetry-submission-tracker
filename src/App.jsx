@@ -8,22 +8,15 @@ import mockJournalsObject from "./mocks/JournalEntryMocks.json";
 function App() {
     const mockListOfJournals = Object.values(mockJournalsObject);
 
-    const journalDataList = [].concat(mockListOfJournals);
-
     return (
         <>
             <div className="app-page">
                 <Sidebar />
                 <Routes>
-                    <Route
-                        path="/journals"
-                        element={<JournalsPage journalList={journalDataList} />}
-                    />
+                    <Route path="/journals" element={<JournalsPage journalList={mockListOfJournals} />} />
                     <Route
                         path="/journals/details/:id"
-                        element={
-                            <JournalDetailsPage jouranlList={journalDataList} />
-                        }
+                        element={<JournalDetailsPage />}
                     />
 
                     <Route path="*" element={<Navigate to="/home" />} />
