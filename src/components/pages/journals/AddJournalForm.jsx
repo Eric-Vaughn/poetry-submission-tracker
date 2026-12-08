@@ -10,6 +10,8 @@ const defaultData = {
     timesPublished: 0,
     status: "",
     readingPeriod: "",
+    notes: "",
+    linkToSite: "",
 };
 
 const errorMessages = {
