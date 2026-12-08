@@ -4,7 +4,12 @@ import Input from "../../forms/input/Input";
 import InputErrorMessage from "../../forms/input/InputErrorMessage";
 import Button from "../../forms/input/Button";
 
-const JournalForm = ({ incomingJournal = null, handleSubmitLogic, classes }) => {
+const JournalForm = ({
+    incomingJournal = null,
+    handleSubmitLogic,
+    handleCloseForm,
+    classes,
+}) => {
     const defaultData = {
         id: null,
         name: "",
@@ -76,7 +81,7 @@ const JournalForm = ({ incomingJournal = null, handleSubmitLogic, classes }) => 
     };
 
     const handleCancelForm = () => {
-        incomingJournal ? (data = incomingJournal) : handleCloseForm(); // Reset to starting values
+        incomingJournal ? setData(incomingJournal) : handleCloseForm(); // Reset to starting values
         handleCloseForm();
     };
 
