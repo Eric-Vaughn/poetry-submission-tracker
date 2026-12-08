@@ -19,7 +19,7 @@ const CollectionsPage = (collectionList, setCollectionList) => {
                     type="button"
                     text="New collection"
                     handleClick={handleToggleForm}
-                    classes="new-button new-collection-button"
+                    classes="new-button new-collection-top-row-button"
                 />
             )}
         </main>
