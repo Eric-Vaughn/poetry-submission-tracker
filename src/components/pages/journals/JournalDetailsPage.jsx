@@ -1,7 +1,11 @@
 import { useParams } from "react-router";
+import { useState } from "react";
 import Button from "../../forms/input/Button";
+import EditJournalForm from "./EditJournalForm";
 
 const JournalDetailsPage = ({ journalList }) => {
+    const [openEditForm, setOpenEditForm] = useState(false);
+
     const { id } = useParams();
 
     const journal = journalList.find((journal) => String(journal.id) === id);
@@ -17,6 +21,10 @@ const JournalDetailsPage = ({ journalList }) => {
         window.open(journal.linkToSite, "_blank", "noopener,noreferrer");
     };
 
+    const handleToggleEditForm = () => {
+        setOpenEditForm((prevOpenForm) => !prevOpenForm);
+    };
+
     // TODO: Handle editing a journal's info
     const handleEditInfo = () => {
         console.log("Testing Edit info button");
@@ -26,20 +34,26 @@ const JournalDetailsPage = ({ journalList }) => {
         <main>
             <div className="detail-top-row-container">
                 <h1>{journal.name}</h1>
-                <Button
-                    id="journal-vist-site"
-                    type="button"
-                    text="Vist site"
-                    handleClick={handleVisitSiteButton}
-                    className="detail-top-row-button"
-                />
-                <Button
-                    id="journal-edit-info"
-                    type="button"
-                    text="Edit info"
-                    handleClick={handleEditInfo}
-                    className="detail-top-row-button"
-                />
+                {openEditForm ? (
+                    <EditJournalForm handleCLoseEditForm={handleToggleEditForm} journal={journal} />
+                ) : (
+                    <>
+                        <Button
+                            id="journal-vist-site"
+                            type="button"
+                            text="Vist site"
+                            handleClick={handleVisitSiteButton}
+                            className="detail-top-row-button"
+                        />
+                        <Button
+                            id="journal-edit-info"
+                            type="button"
+                            text="Edit info"
+                            handleClick={handleToggleEditForm}
+                            className="detail-top-row-button"
+                        />
+                    </>
+                )}
             </div>
         </main>
     );
