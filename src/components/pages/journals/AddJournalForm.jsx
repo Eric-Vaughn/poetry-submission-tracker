@@ -18,6 +18,7 @@ const errorMessages = {
         'Status must be one of the following: "Open, Closed, or Submitted".',
     readingPeriodRequired: "Reading period is required.",
     timesPublishedNonnegative: "Times published cannot be a negative number.",
+    linkToSiteRequired: "Please provide a link to the journal's website.",
 };
 
 const AddJournalForm = ({
@@ -38,13 +39,25 @@ const AddJournalForm = ({
         );
     };
 
+    // Ensure the link is an http / https link
+    const isLinkToSiteValid = () => {
+        try {
+            const url = new URL(data.linkToSite); // Can throw a TypeError --> try...catch block
+            return url.protocol === "http:" || url.protocol === "https:";
+        } catch {
+            data.linkToSite = ""; // Empty the field
+            return false;
+        }
+    };
+
     const isValid = (payload) => {
         return (
             payload.name.trim() !== "" &&
             Number.isFinite(payload.timesPublished) &&
             payload.timesPublished >= 0 &&
             isStatusValid() &&
-            payload.readingPeriod.trim() !== ""
+            payload.readingPeriod.trim() !== "" &&
+            isLinkToSiteValid()
         );
     };
 
@@ -55,7 +68,7 @@ const AddJournalForm = ({
         // so we need to make our numbers into numbers again
         const payload = {
             ...data,
-            timesPublished: Number(data.timesPublished)
+            timesPublished: Number(data.timesPublished),
         };
 
         if (!isValid(payload)) {
@@ -80,7 +93,7 @@ const AddJournalForm = ({
 
     return (
         <>
-            <h3>Add a new Journal</h3>
+            <h2>Add a new Journal</h2>
             <form className="add-journal-form" onSubmit={handleSubmit}>
                 <FormItem classes="journal-name">
                     <Input
@@ -138,6 +151,30 @@ const AddJournalForm = ({
                         message={errorMessages["readingPeriodRequired"]}
                     />
                 </FormItem>
+
+                <FormItem classes="journal-notes">
+                    <Input
+                        id="notes"
+                        text="Notes"
+                        value={data.notes}
+                        handleChange={handleFormDataChange}
+                    />
+                </FormItem>
+
+                <FormItem classes="journal-link-to-site">
+                    <Input
+                        id="linkToSite"
+                        text="Link to Site"
+                        value={data.linkToSite}
+                        required={true}
+                        handleChange={handleFormDataChange}
+                    />
+                    <InputErrorMessage
+                        hasError={hasErrors && data.linkToSite === ""}
+                        message={errorMessages["linkToSiteRequired"]}
+                    />
+                </FormItem>
+
                 <Button
                     id="journal-cancel-button"
                     type="button"
