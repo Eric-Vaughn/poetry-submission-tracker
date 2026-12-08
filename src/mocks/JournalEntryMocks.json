@@ -1,25 +1,31 @@
-{
-    "mockJournal1": {
+[
+    {
         "id": "0",
         "name": "Mock Journal 1",
         "timesPublished": "1",
         "status": "submitted",
-        "readingPeriod": "Sep 1 to Nov 30"
+        "readingPeriod": "Sep 1 to Nov 30",
+        "notes": "2-3 poems per submission.",
+        "linkToSite": "https://google.com/"
     },
 
-    "mockJournal2": {
+    {
         "id": "1",
         "name": "Mock Journal 2",
         "timesPublished": "0",
         "status": "closed",
-        "readingPeriod": "Jan 1 to Mar 31"
+        "readingPeriod": "Jan 1 to Mar 31",
+        "notes": "This is a mock note.",
+        "linkToSite": "https://google.com/"
     },
-    
-    "mockJournal3": {
+
+    {
         "id": "2",
         "name": "Mock Journal 3",
         "timesPublished": "0",
         "status": "closed",
-        "readingPeriod": "Oct 1 to Dec 31"
+        "readingPeriod": "Oct 1 to Dec 31",
+        "notes": "This is a mock note. 2-3 poems per submission.",
+        "linkToSite": "https://google.com/"
     }
-}
+]
