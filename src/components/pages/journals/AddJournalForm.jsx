@@ -6,18 +6,22 @@ const AddJournalForm = ({
     currentJournalId,
 }) => {
     const handleSubmit = (journal) => {
-            // TODO: Submit data to the back-end and save it
+        // TODO: Submit data to the back-end and save it
 
-            journal.id = currentJournalId;
-            makeNewJournal(journal);
+        journal.id = currentJournalId;
+        makeNewJournal(journal);
 
-            handleCloseForm();
+        handleCloseForm();
     };
 
     return (
         <>
             <h2>Add a new Journal</h2>
-            <JournalForm handleSubmitLogic={handleSubmit} classes=""/>
+            <JournalForm
+                handleSubmitLogic={handleSubmit}
+                handleCloseForm={handleCloseForm}
+                classes=""
+            />
         </>
     );
 };
