@@ -1,6 +1,6 @@
 const Button = ( { id, type, text, classes, handleClick} ) => {
     return (
-        <button ud={`${id}-button`} type={type} onClick={handleClick} className={classes}>
+        <button id={`${id}-button`} type={type} onClick={handleClick} className={classes}>
             {text}
         </button>
     );
