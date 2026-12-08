@@ -1,8 +1,12 @@
 import JournalForm from "./JournalForm";
 
-const EditJournalForm = ({ handleCLoseEditForm, journal }) => {
+const EditJournalForm = ({
+    handleUpdateJournal,
+    handleCLoseEditForm,
+    journal,
+}) => {
     const handleSubmit = (newJournal) => {
-        journal = newJournal;
+        handleUpdateJournal(newJournal);
         handleCLoseEditForm();
     };
 

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Button from "../../forms/input/Button";
 import EditJournalForm from "./EditJournalForm";
 
-const JournalDetailsPage = ({ journalList }) => {
+const JournalDetailsPage = ({ journalList, setJournalList }) => {
     const [openEditForm, setOpenEditForm] = useState(false);
 
     const { id } = useParams();
@@ -25,12 +25,21 @@ const JournalDetailsPage = ({ journalList }) => {
         setOpenEditForm((prevOpenForm) => !prevOpenForm);
     };
 
+    const handleUpdateJournal = (updatedJournal) => {
+        setJournalList((prevJournals) =>
+            prevJournals.map((journal) =>
+                journal.id === updatedJournal.id ? updatedJournal : journal,
+            ),
+        );
+    };
+
     return (
         <main>
             <div className="detail-top-row-container">
                 <h1>{journal.name}</h1>
                 {openEditForm ? (
                     <EditJournalForm
+                        handleUpdateJournal={handleUpdateJournal}
                         handleCLoseEditForm={handleToggleEditForm}
                         journal={journal}
                     />
@@ -69,7 +78,7 @@ const JournalDetailsPage = ({ journalList }) => {
 
                 <div className="journal-detail-notes-block">
                     <h2>Guidelines and notes</h2>
-                    <p>journal.notes</p>
+                    <p>{journal.notes}</p>
                 </div>
             </div>
         </main>

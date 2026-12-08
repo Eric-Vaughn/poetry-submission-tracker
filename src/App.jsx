@@ -4,9 +4,10 @@ import JournalsPage from "./components/pages/journals/JournalsPage";
 import Sidebar from "./components/Sidebar";
 import JournalDetailsPage from "./components/pages/journals/JournalDetailsPage";
 import mockJournalsList from "./mocks/JournalEntryMocks.json";
+import { useState } from "react";
 
 function App() {
-    const journalDataList = [].concat(mockJournalsList);
+    const [journalList, setJournalList] = useState(mockJournalsList);
 
     return (
         <>
@@ -15,12 +16,15 @@ function App() {
                 <Routes>
                     <Route
                         path="/journals"
-                        element={<JournalsPage journalList={journalDataList} />}
+                        element={<JournalsPage journalList={journalList} />}
                     />
                     <Route
                         path="/journals/details/:id"
                         element={
-                            <JournalDetailsPage journalList={journalDataList} />
+                            <JournalDetailsPage
+                                journalList={journalList}
+                                setJournalList={setJournalList}
+                            />
                         }
                     />
 
