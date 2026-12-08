@@ -4,30 +4,31 @@ import Input from "../../forms/input/Input";
 import InputErrorMessage from "../../forms/input/InputErrorMessage";
 import Button from "../../forms/input/Button";
 
-const defaultData = {
-    id: null,
-    name: "",
-    timesPublished: 0,
-    status: "",
-    readingPeriod: "",
-    notes: "",
-    linkToSite: "",
-};
-
-const errorMessages = {
-    journalNameRequired: "Journal name is required.",
-    statusRequired:
-        'Status must be one of the following: "Open, Closed, or Submitted".',
-    readingPeriodRequired: "Reading period is required.",
-    timesPublishedNonnegative: "Times published cannot be a negative number.",
-    linkToSiteRequired: "Please provide a link to the journal's website.",
-};
-
 const AddJournalForm = ({
     handleCloseForm,
     makeNewJournal,
     currentJournalId,
 }) => {
+    const defaultData = {
+        id: null,
+        name: "",
+        timesPublished: 0,
+        status: "",
+        readingPeriod: "",
+        notes: "",
+        linkToSite: "",
+    };
+
+    const errorMessages = {
+        journalNameRequired: "Journal name is required.",
+        statusRequired:
+            'Status must be one of the following: "Open, Closed, or Submitted".',
+        readingPeriodRequired: "Reading period is required.",
+        timesPublishedNonnegative:
+            "Times published cannot be a negative number.",
+        linkToSiteRequired: "Please provide a link to the journal's website.",
+    };
+
     const [data, setData] = useState({ ...defaultData });
     const [hasErrors, setHasErrors] = useState(false);
 
