@@ -1,0 +1,88 @@
+import { useParams } from "react-router";
+import { useState } from "react";
+import Button from "../../forms/input/Button";
+import EditJournalForm from "./EditJournalForm";
+
+const JournalDetailsPage = ({ journalList, setJournalList }) => {
+    const [openEditForm, setOpenEditForm] = useState(false);
+
+    const { id } = useParams();
+
+    const journal = journalList.find((journal) => String(journal.id) === id);
+
+    if (!journal) {
+        return (
+            // TODO: Create an error page if there is no journal found
+            <p>ERROR: Journal does not exist.</p>
+        );
+    }
+
+    const handleVisitSiteButton = () => {
+        window.open(journal.linkToSite, "_blank", "noopener,noreferrer");
+    };
+
+    const handleToggleEditForm = () => {
+        setOpenEditForm((prevOpenForm) => !prevOpenForm);
+    };
+
+    const handleUpdateJournal = (updatedJournal) => {
+        setJournalList((prevJournals) =>
+            prevJournals.map((journal) =>
+                journal.id === updatedJournal.id ? updatedJournal : journal,
+            ),
+        );
+    };
+
+    return (
+        <main>
+            <div className="detail-top-row-container">
+                <h1>{journal.name}</h1>
+                {openEditForm ? (
+                    <EditJournalForm
+                        handleUpdateJournal={handleUpdateJournal}
+                        handleCLoseEditForm={handleToggleEditForm}
+                        journal={journal}
+                    />
+                ) : (
+                    <>
+                        <Button
+                            id="journal-vist-site"
+                            type="button"
+                            text="Vist site"
+                            handleClick={handleVisitSiteButton}
+                            className="detail-top-row-button"
+                        />
+                        <Button
+                            id="journal-edit-info"
+                            type="button"
+                            text="Edit info"
+                            handleClick={handleToggleEditForm}
+                            className="detail-top-row-button"
+                        />
+                    </>
+                )}
+                {/* //TODO: convert below <p> into a <StatusTag /> element */}
+                <p>{journal.status}</p>
+
+                <ul className="journal-detail-info-block-container">
+                    <li className="journal-detail-info-block">
+                        <h2>Reading period</h2>
+                        <p>{journal.readingPeriod}</p>
+                    </li>
+
+                    <li className="journal-detail-info-block">
+                        <h2>Times published</h2>
+                        <p>{journal.timesPublished}</p>
+                    </li>
+                </ul>
+
+                <div className="journal-detail-notes-block">
+                    <h2>Guidelines and notes</h2>
+                    <p>{journal.notes}</p>
+                </div>
+            </div>
+        </main>
+    );
+};
+
+export default JournalDetailsPage;

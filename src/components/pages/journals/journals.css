@@ -1,0 +1,37 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+.journals-table {
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.journals-table-header-row {
+    background-color: #eee;
+}
+
+.journal-name {
+    padding: 10px;
+}
+
+/* Making a Journal's whole <table> row clickable */
+
+/* Make the row the anchor */
+.journals-table tbody tr {
+  position: relative;
+}
+
+.journals-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Stretch the link's ::after pseudo-element over the entire row */
+.journal-details-link::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* Top, right, bottom, left = 0 */
+  z-index: 1;
+}
