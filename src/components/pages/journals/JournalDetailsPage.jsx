@@ -30,7 +30,10 @@ const JournalDetailsPage = ({ journalList }) => {
             <div className="detail-top-row-container">
                 <h1>{journal.name}</h1>
                 {openEditForm ? (
-                    <EditJournalForm handleCLoseEditForm={handleToggleEditForm} journal={journal} />
+                    <EditJournalForm
+                        handleCLoseEditForm={handleToggleEditForm}
+                        journal={journal}
+                    />
                 ) : (
                     <>
                         <Button
@@ -49,6 +52,25 @@ const JournalDetailsPage = ({ journalList }) => {
                         />
                     </>
                 )}
+                {/* //TODO: convert below <p> into a <StatusTag /> element */}
+                <p>{journal.status}</p>
+
+                <ul className="journal-detail-info-block-container">
+                    <li className="journal-detail-info-block">
+                        <h2>Reading period</h2>
+                        <p>{journal.readingPeriod}</p>
+                    </li>
+
+                    <li className="journal-detail-info-block">
+                        <h2>Times published</h2>
+                        <p>{journal.timesPublished}</p>
+                    </li>
+                </ul>
+
+                <div className="journal-detail-notes-block">
+                    <h2>Guidelines and notes</h2>
+                    <p>journal.notes</p>
+                </div>
             </div>
         </main>
     );
