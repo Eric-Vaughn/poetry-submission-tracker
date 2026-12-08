@@ -3,12 +3,10 @@ import "./App.css";
 import JournalsPage from "./components/pages/journals/JournalsPage";
 import Sidebar from "./components/Sidebar";
 import JournalDetailsPage from "./components/pages/journals/JournalDetailsPage";
-import mockJournalsObject from "./mocks/JournalEntryMocks.json";
+import mockJournalsList from "./mocks/JournalEntryMocks.json";
 
 function App() {
-    const mockListOfJournals = Object.values(mockJournalsObject);
-
-    const journalDataList = [].concat(mockListOfJournals);
+    const journalDataList = [].concat(mockJournalsList);
 
     return (
         <>
