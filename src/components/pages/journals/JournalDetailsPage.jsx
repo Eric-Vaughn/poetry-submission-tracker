@@ -25,11 +25,6 @@ const JournalDetailsPage = ({ journalList }) => {
         setOpenEditForm((prevOpenForm) => !prevOpenForm);
     };
 
-    // TODO: Handle editing a journal's info
-    const handleEditInfo = () => {
-        console.log("Testing Edit info button");
-    };
-
     return (
         <main>
             <div className="detail-top-row-container">
