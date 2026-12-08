@@ -15,7 +15,12 @@ const EditJournalForm = ({ handleCLoseEditForm, journal }) => {
                 </span>{" "}
                 info
             </h2>
-            <JournalForm incomingJournal={journal} handleSubmitLogic={handleSubmit} classes="edit-journal-form" />
+            <JournalForm
+                incomingJournal={journal}
+                handleSubmitLogic={handleSubmit}
+                handleCloseForm={handleCLoseEditForm}
+                classes="edit-journal-form"
+            />
         </>
     );
 };
