@@ -1,4 +1,9 @@
-const JournalForm = ({ incomingData, handleFormDataChange, handleSubmit, classes }) => {
+const JournalForm = ({
+    incomingJournal,
+    makeNewJournal,
+    handleFormDataChange,
+    classes,
+}) => {
     const defaultData = {
         id: null,
         name: "",
@@ -19,7 +24,7 @@ const JournalForm = ({ incomingData, handleFormDataChange, handleSubmit, classes
         linkToSiteRequired: "Please provide a link to the journal's website.",
     };
 
-    const initialData = incomingData ? incomingData : defaultData;
+    const initialData = incomingJournal ? incomingJournal : defaultData;
 
     const [data, setData] = useState({ ...initialData });
     const [hasErrors, setHasErrors] = useState(false);
@@ -69,13 +74,28 @@ const JournalForm = ({ incomingData, handleFormDataChange, handleSubmit, classes
         if (!isValid(payload)) {
             setHasErrors(true);
         } else {
-            // TODO: Submit data to the back-end and save it
 
-            payload.id = currentJournalId;
-            makeNewJournal(payload);
+            
+            // We are editing an existing journal
+            if (incomingJournal) {
+                incomingJournal = payload; // Update the given journal
+            }
+            // We are creaing a new journal
+            else {
+                // TODO: Submit data to the back-end and save it
 
-            handleCloseForm();
+                payload.id = currentJournalId;
+                makeNewJournal(payload);
+
+                
+                handleCloseForm();
+            }
         }
+    };
+
+    const handleCancelForm = () => {
+        incomingJournal ? (data = incomingJournal) : handleCloseForm(); // Reset to starting values
+        handleCloseForm();
     };
 
     const handleFormDataChange = (domEvent) => {
@@ -173,7 +193,7 @@ const JournalForm = ({ incomingData, handleFormDataChange, handleSubmit, classes
                 type="button"
                 text="Cancel"
                 classes="cancel journal-form-cancel-button"
-                handleClick={handleCloseForm}
+                handleClick={handleCancelForm}
             />
             <Button
                 id="journal-form-submit-button"
