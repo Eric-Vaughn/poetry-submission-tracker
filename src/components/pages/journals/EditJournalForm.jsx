@@ -1,7 +1,8 @@
-const EditJournalForm = ({ handleCLoseEditForm, journal }) => {
-    const handleSubmit = () => {
-        // TODO: Handle submit
+import JournalForm from "./JournalForm";
 
+const EditJournalForm = ({ handleCLoseEditForm, journal }) => {
+    const handleSubmit = (newJournal) => {
+        journal = newJournal;
         handleCLoseEditForm();
     };
 
@@ -14,7 +15,7 @@ const EditJournalForm = ({ handleCLoseEditForm, journal }) => {
                 </span>{" "}
                 info
             </h2>
-            <form className="edit-journal-form" onSubmit={handleSubmit}></form>
+            <JournalForm incomingJournal={journal} handleSubmitLogic={handleSubmit} classes="edit-journal-form" />
         </>
     );
 };

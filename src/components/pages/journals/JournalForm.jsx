@@ -1,9 +1,10 @@
-const JournalForm = ({
-    incomingJournal,
-    makeNewJournal,
-    handleFormDataChange,
-    classes,
-}) => {
+import { useRef, useState } from "react";
+import FormItem from "../../forms/FormItem";
+import Input from "../../forms/input/Input";
+import InputErrorMessage from "../../forms/input/InputErrorMessage";
+import Button from "../../forms/input/Button";
+
+const JournalForm = ({ incomingJournal = null, handleSubmitLogic, classes }) => {
     const defaultData = {
         id: null,
         name: "",
@@ -71,26 +72,7 @@ const JournalForm = ({
             timesPublished: Number(data.timesPublished),
         };
 
-        if (!isValid(payload)) {
-            setHasErrors(true);
-        } else {
-
-            
-            // We are editing an existing journal
-            if (incomingJournal) {
-                incomingJournal = payload; // Update the given journal
-            }
-            // We are creaing a new journal
-            else {
-                // TODO: Submit data to the back-end and save it
-
-                payload.id = currentJournalId;
-                makeNewJournal(payload);
-
-                
-                handleCloseForm();
-            }
-        }
+        isValid(payload) ? handleSubmitLogic(payload) : setHasErrors(true);
     };
 
     const handleCancelForm = () => {
