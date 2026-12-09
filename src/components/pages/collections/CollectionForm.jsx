@@ -18,7 +18,6 @@ const CollectionForm = ({
         poems: [],
     };
 
-    // TODO: error messages
     const errorMessages = {
         collectionNameRequired: "Collection must have a name.",
         collectionNumSentToNonnegative:
@@ -33,9 +32,9 @@ const CollectionForm = ({
 
     const inputRef = useRef(null);
 
-    // TODO: VALIDATION OF DATA
-
-    const isValid = (payload) => {};
+    const isValid = (payload) => {
+        return payload.name.trim() !== "" && Number.isFinite(payload.numSentTo);
+    };
 
     const handleSubmit = (domEvent) => {
         domEvent.preventDefault();
