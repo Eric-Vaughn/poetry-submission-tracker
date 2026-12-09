@@ -4,10 +4,4 @@
     padding: 0px;
 }
 
-/* Stretch the link's ::after pseudo-element over the entire row */
-.collection-block::after {
-  content: "";
-  position: absolute;
-  inset: 0; /* Top, right, bottom, left = 0 */
-  z-index: 1;
-}
+/* //TODO: Stretch the link's ::after pseudo-element over the collection block */
