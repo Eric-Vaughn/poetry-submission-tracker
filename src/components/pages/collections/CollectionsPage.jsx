@@ -1,11 +1,9 @@
 import { useState } from "react";
 import Button from "../../forms/input/Button";
 import NewCollectionForm from "./NewCollectionForm";
-import CollectionList from "./CollectionList";
 
-const CollectionsPage = ({ collectionList, setCollectionList }) => {
+const CollectionsPage = (collectionList, setCollectionList) => {
     const [openNewCollectionForm, setOpenNewCollectionForm] = useState(false);
-    const [currCollectionId, setCurrCollectionId] = useState(collectionList.length);
 
     const handleToggleForm = () => {
         setOpenNewCollectionForm((prevOpenForm) => !prevOpenForm);
@@ -24,7 +22,6 @@ const CollectionsPage = ({ collectionList, setCollectionList }) => {
                     classes="new-button new-collection-top-row-button"
                 />
             )}
-            <CollectionList collections={collectionList} />
         </main>
     );
 };

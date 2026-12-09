@@ -33,7 +33,10 @@ function App() {
                     <Route
                         path="/collections"
                         element={
-                            <CollectionsPage collectionList={collectionList} setCollectionList={setCollectionList} />
+                            <CollectionsPage
+                                collectionList={collectionList}
+                                setCollectionList={setCollectionList}
+                            />
                         }
                     />
 
