@@ -10,7 +10,6 @@ const CollectionForm = ({
     handleCloseForm,
     classes,
 }) => {
-    // TODO: defualt data
     const defaultData = {
         id: null,
         name: "",
@@ -20,7 +19,11 @@ const CollectionForm = ({
     };
 
     // TODO: error messages
-    const errorMessages = {};
+    const errorMessages = {
+        collectionNameRequired: "Collection must have a name.",
+        collectionNumSentToNonnegative:
+            "The number of sent-to journals can't be negative.",
+    };
 
     const initialData = incomingCollection ? incomingCollection : defaultData;
 
@@ -134,7 +137,7 @@ const CollectionForm = ({
             />
             <Button
                 id="collection-form-submit"
-                type="button"
+                type="submit"
                 text="Submit"
                 classes="collection-form-submit-button"
             />
