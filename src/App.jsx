@@ -7,6 +7,7 @@ import JournalDetailsPage from "./components/pages/journals/JournalDetailsPage";
 import CollectionsPage from "./components/pages/collections/CollectionsPage";
 import mockJournalsList from "./mocks/JournalEntryMocks.json";
 import mockCollectionsList from "./mocks/CollectionEntryMocks.json";
+import CollectionDetailsPage from "./components/pages/collections/CollectionDetailsPage";
 
 function App() {
     const [journalList, setJournalList] = useState(mockJournalsList);
@@ -34,6 +35,15 @@ function App() {
                         path="/collections"
                         element={
                             <CollectionsPage
+                                collectionList={collectionList}
+                                setCollectionList={setCollectionList}
+                            />
+                        }
+                    />
+                    <Route
+                        path="/collections/details/:id"
+                        element={
+                            <CollectionDetailsPage
                                 collectionList={collectionList}
                                 setCollectionList={setCollectionList}
                             />
