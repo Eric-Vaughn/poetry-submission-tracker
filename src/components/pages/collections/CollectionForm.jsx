@@ -2,15 +2,22 @@ import { useRef, useState } from "react";
 import FormItem from "../../forms/FormItem";
 import Input from "../../forms/input/Input";
 import InputErrorMessage from "../../forms/input/InputErrorMessage";
+import Button from "../../forms/input/Button";
 
 const CollectionForm = ({
-    incomingCollection,
+    incomingCollection = null,
     handleSubmitLogic,
     handleCloseForm,
     classes,
 }) => {
     // TODO: defualt data
-    const defaultData = {};
+    const defaultData = {
+        id: null,
+        name: "",
+        numPoems: 0,
+        numSentTo: 0,
+        poems: [],
+    };
 
     // TODO: error messages
     const errorMessages = {};
@@ -19,19 +26,20 @@ const CollectionForm = ({
 
     const [data, setData] = useState({ ...initialData });
     const [hasErrors, setHasErrors] = useState(false);
+    const [poemTitleToAdd, setPoemTitleToAdd] = useState("");
 
     const inputRef = useRef(null);
 
     // TODO: VALIDATION OF DATA
 
-    const isVaild = (payload) => {};
+    const isValid = (payload) => {};
 
     const handleSubmit = (domEvent) => {
         domEvent.preventDefault();
 
         const payload = {
             ...data,
-            numPoems: Number(data.numPoems),
+            numPoems: Number(data.poems.length),
             numSentTo: Number(data.numSentTo),
         };
 
@@ -46,10 +54,29 @@ const CollectionForm = ({
 
     const handleFormDataChange = (domEvent) => {
         const { id, value } = domEvent.target;
+
+        // Handle the poem list seperately
+        if (id === "poems") {
+            setPoemTitleToAdd(value);
+            return;
+        }
+
         setData((prevData) => ({
             ...prevData,
             [id]: value,
         }));
+    };
+
+    const updatePoemTitles = (domEvent) => {
+        domEvent.preventDefault();
+        if (!poemTitleToAdd.trim()) return;
+
+        setData((prevData) => ({
+            ...prevData,
+            poems: [...prevData.poems, poemTitleToAdd],
+        }));
+
+        setPoemTitleToAdd("");
     };
 
     return (
@@ -68,6 +95,49 @@ const CollectionForm = ({
                     message={errorMessages["collectionNameRequired"]}
                 />
             </FormItem>
+
+            <FormItem classes="collection-form-num-sent-to">
+                <Input
+                    id="numSentTo"
+                    text="Number of times this Collection has been sent"
+                    value={data.numSentTo}
+                    handleChange={handleFormDataChange}
+                />
+                <InputErrorMessage
+                    hasError={hasErrors && !(data.numSentTo >= 0)}
+                    message={errorMessages["collectionNumSentToNonnegative"]}
+                />
+            </FormItem>
+
+            <FormItem classes="collection-form-poems">
+                <Input
+                    id="poems"
+                    text="Poem titles to add"
+                    value={poemTitleToAdd}
+                    handleChange={handleFormDataChange}
+                />
+                <Button
+                    id="add-poem-title-to-collection"
+                    type="button"
+                    text="Add"
+                    classes="add-poem-title-to-collection-button"
+                    handleClick={updatePoemTitles}
+                />
+            </FormItem>
+
+            <Button
+                id="collection-form-cancel"
+                type="button"
+                text="Cancel"
+                classes="cancel collection-form-cancel-button"
+                handleClick={handleCancelForm}
+            />
+            <Button
+                id="collection-form-submit"
+                type="button"
+                text="Submit"
+                classes="collection-form-submit-button"
+            />
         </form>
     );
 };
