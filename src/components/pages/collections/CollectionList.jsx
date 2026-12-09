@@ -3,7 +3,7 @@ import Collection from "./Collection";
 const CollectionList = ({ collections = [] }) => {
     return (
         <>
-            {collections.map((collection) => (
+            {Array.isArray(collections) && collections.map((collection) => (
                 <Collection
                     key={collection.id}
                     id={collection.id}
