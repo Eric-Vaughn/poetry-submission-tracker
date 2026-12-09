@@ -4,7 +4,7 @@
         "name": "Mock Collection 1",
         "numPoems": "3",
         "numSentTo": "3",
-        "poems": ["Poem title 1", "Poem title 2, Poem title 3"]
+        "poems": ["Poem title 1", "Poem title 2", "Poem title 3"]
     },
 
     {
@@ -12,7 +12,7 @@
         "name": "Mock Collection 2",
         "numPoems": "3",
         "numSentTo": "3",
-        "poems": ["Poem title 1", "Poem title 2, Poem title 3"]
+        "poems": ["Poem title 1", "Poem title 2", "Poem title 3"]
     },
 
     {
@@ -20,6 +20,6 @@
         "name": "Mock Collection 3",
         "numPoems": "3",
         "numSentTo": "3",
-        "poems": ["Poem title 1", "Poem title 2, Poem title 3"]
+        "poems": ["Poem title 1", "Poem title 2", "Poem title 3"]
     }
 ]
