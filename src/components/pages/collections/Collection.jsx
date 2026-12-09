@@ -11,7 +11,7 @@ const Collection = ({ id, name, numPoems, numSentTo }) => {
                         Sent to {numSentTo} journals
                     </li>
                 ) : (
-                    <li>Not sent yet</li>
+                    <li className="collection-data">Not sent yet</li>
                 )}
             </ul>
         </div>
