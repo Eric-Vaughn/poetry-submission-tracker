@@ -81,7 +81,7 @@ const JournalForm = ({
     };
 
     const handleCancelForm = () => {
-        incomingJournal ? setData(incomingJournal) : handleCloseForm(); // Reset to starting values
+        if (incomingJournal) setData(incomingJournal);
         handleCloseForm();
     };
 
