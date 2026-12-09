@@ -39,7 +39,7 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
             {openEditCollectionForm ? (
                 <EditCollectionForm
                     handleUpdateCollection={handleUpdateCollection}
-                    handleCLoseEditForm={handleCLoseEditForm}
+                    handleCLoseEditForm={handleToggleEditForm}
                     collection={collection}
                 />
             ) : (
