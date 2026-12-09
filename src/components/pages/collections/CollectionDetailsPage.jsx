@@ -53,6 +53,20 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
                     />
                 </>
             )}
+
+            <p className="collection-detail-glance-info">
+                {collection.numPoems} poems &bull; Sent to{" "}
+                {collection.numSentTo} journals
+            </p>
+
+            <h2>Poems</h2>
+            <ul>
+                {collection.poems.map((poem, index) => (
+                    <li key={`collection-${collection.id}-poem-${index}`}>
+                        {poem}
+                    </li>
+                ))}
+            </ul>
         </main>
     );
 };
