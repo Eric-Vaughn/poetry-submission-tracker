@@ -50,8 +50,7 @@ const CollectionForm = ({
     };
 
     const handleCancelForm = () => {
-        incomingCollection ? setData(incomingCollection) : handleCloseForm();
-
+        if (incomingCollection) setData(incomingCollection);
         handleCloseForm();
     };
 
