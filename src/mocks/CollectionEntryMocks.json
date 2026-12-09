@@ -1,0 +1,25 @@
+[
+    {
+        "id": "0",
+        "name": "Mock Collection 1",
+        "numPoems": "2",
+        "numSentTo": "3",
+        "poems": ["Poem title 1", "Poem title 2, Poem title 3"]
+    },
+
+    {
+        "id": "1",
+        "name": "Mock Collection 2",
+        "numPoems": "2",
+        "numSentTo": "3",
+        "poems": ["Poem title 1", "Poem title 2, Poem title 3"]
+    },
+
+    {
+        "id": "2",
+        "name": "Mock Collection 3",
+        "numPoems": "2",
+        "numSentTo": "3",
+        "poems": ["Poem title 1", "Poem title 2, Poem title 3"]
+    }
+]
