@@ -24,10 +24,10 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
     };
 
     const handleUpdateCollection = (updatedCollection) => {
-        setJournalList((prevCollections) =>
+        setCollectionList((prevCollections) =>
             prevCollections.map((collection) =>
                 collection.id === updatedCollection.id
-                    ? updatedJournal
+                    ? updatedCollection
                     : collection,
             ),
         );
