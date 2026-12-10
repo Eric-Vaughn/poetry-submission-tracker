@@ -31,12 +31,17 @@
     text-align: center; /* Temp, omit when .sidebar-logo contains an <img> */
 }
 
-.sidebar-nav {
+.nav-menu {
     display: flex;
     flex-direction: column;
+    list-style: none;
     gap: 0.5rem;
     margin-top: 20px;
     text-align: left;
+}
+
+.nav-menu li {
+    padding: 15px;
 }
 
 .nav-item {
@@ -46,7 +51,7 @@
     text-decoration: none;
 }
 
-.sidebar-nav .active {
+.nav-menu .active {
     background-color: #edc8ff;
     font-weight: bold;
 }

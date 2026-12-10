@@ -8,16 +8,26 @@ const Sidebar = () => {
                 <div className="sidebar-logo">
                     <p>Add Logo Image Here</p>
                 </div>
-                <nav className="sidebar-nav">
-                    <Link className="nav-item active" to="/home">
-                        Home
-                    </Link>
-                    <Link className="nav-item" to="/journals">
-                        Journals
-                    </Link>
-                    <Link className="nav-item" to="/collections">
-                        Collections
-                    </Link>
+                <nav>
+                    <ul className="nav-menu">
+                        <li>
+                            <Link className="nav-item active" to="/home">
+                                Home
+                            </Link>
+                        </li>
+
+                        <li>
+                            <Link className="nav-item" to="/journals">
+                                Journals
+                            </Link>
+                        </li>
+
+                        <li>
+                            <Link className="nav-item" to="/collections">
+                                Collections
+                            </Link>
+                        </li>
+                    </ul>
                 </nav>
             </aside>
         </div>
