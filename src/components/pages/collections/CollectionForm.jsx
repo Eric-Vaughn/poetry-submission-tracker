@@ -25,6 +25,7 @@ const CollectionForm = ({
     };
 
     const initialData = incomingCollection ? incomingCollection : defaultData;
+    let currPoemList = initialData.poems;
 
     const [data, setData] = useState({ ...initialData });
     const [hasErrors, setHasErrors] = useState(false);
@@ -80,6 +81,13 @@ const CollectionForm = ({
         setPoemTitleToAdd("");
     };
 
+    const handleRemovePoemTitle = (poem) => {
+        setData((prevData) => ({
+            ...prevData,
+            poems: prevData.poems.filter((currPoem) => currPoem !== poem),
+        }));
+    };
+
     return (
         <form className={classes} onSubmit={handleSubmit}>
             <FormItem classes="collection-form-name">
@@ -118,12 +126,30 @@ const CollectionForm = ({
                     handleChange={handleFormDataChange}
                 />
                 <Button
-                    id="add-poem-title-to-collection"
+                    id="add-poem-to-collection"
                     type="button"
                     text="Add"
-                    classes="add-poem-title-to-collection-button"
+                    classes="add-poem-to-collection-button"
                     handleClick={updatePoemTitles}
                 />
+                {data.poems ? (
+                    <ul>
+                        {data.poems.map((poem, index) => (
+                            <div className="poem-title-list-item">
+                                <li key={`poem-${data.poems.at(index)}`}>{poem}</li>
+                                <Button
+                                    id={`remove-poem-${data.poems.at(index)}-from-collection`}
+                                    type="button"
+                                    text="remove"
+                                    classes="remove-poem-title-from-collection-button"
+                                    handleClick={() => handleRemovePoemTitle(poem)}
+                                />
+                            </div>
+                        ))}
+                    </ul>
+                ) : (
+                    <></>
+                )}
             </FormItem>
 
             <Button
