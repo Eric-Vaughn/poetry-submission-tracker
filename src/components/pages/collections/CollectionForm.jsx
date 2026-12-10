@@ -81,10 +81,12 @@ const CollectionForm = ({
         setPoemTitleToAdd("");
     };
 
-    const handleRemovePoemTitle = (poem) => {
+    const handleRemovePoemTitle = (index) => {
         setData((prevData) => ({
             ...prevData,
-            poems: prevData.poems.filter((currPoem) => currPoem !== poem),
+            poems: prevData.poems.filter(
+                (_, currIndex) => currIndex !== index,
+            ),
         }));
     };
 
@@ -135,14 +137,18 @@ const CollectionForm = ({
                 {data.poems ? (
                     <ul>
                         {data.poems.map((poem, index) => (
-                            <div className="poem-title-list-item">
-                                <li key={`poem-${data.poems.at(index)}`}>{poem}</li>
+                            <div key={`poem-${data.poems.at(index)}-${index}`} className="poem-title-list-item">
+                                <li >
+                                    {poem}
+                                </li>
                                 <Button
-                                    id={`remove-poem-${data.poems.at(index)}-from-collection`}
+                                    id={`remove-poem-${data.poems.at(index)}-${index}-from-collection`}
                                     type="button"
                                     text="remove"
                                     classes="remove-poem-title-from-collection-button"
-                                    handleClick={() => handleRemovePoemTitle(poem)}
+                                    handleClick={() =>
+                                        handleRemovePoemTitle(index)
+                                    }
                                 />
                             </div>
                         ))}
