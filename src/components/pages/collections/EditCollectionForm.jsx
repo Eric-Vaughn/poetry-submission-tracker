@@ -6,7 +6,7 @@ const EditCollectionForm = ({
     collection,
 }) => {
     const handleSubmit = (newCollection) => {
-        handleUpdateJournal(newCollection);
+        handleUpdateCollection(newCollection);
         handleCLoseEditForm();
     };
 
