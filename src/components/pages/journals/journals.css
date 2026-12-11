@@ -118,6 +118,7 @@ main {
 
 .edit-journal-form,
 .add-journal-form {
+    max-width: 75%;
     align-self: center;
     margin: 20px;
     padding: 20px;
@@ -150,4 +151,23 @@ main {
     display: flex;
     justify-content: flex-end;
     padding-top: 10px;
+}
+
+.journal-form-button {
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.journal-form-cancel-button {
+    background-color: #ff7373;
+    color: #5c1111;
+}
+
+.journal-form-submit-button {
+    background-color: #c586ef;
 }
