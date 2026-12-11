@@ -4,6 +4,11 @@
     padding: 0px;
 }
 
+main {
+  display: flex;
+  flex-direction: column;
+}
+
 .journals-table {
     border-collapse: collapse;
     text-align: left;
@@ -37,4 +42,14 @@
     position: absolute;
     inset: 0; /* Top, right, bottom, left = 0 */
     z-index: 1;
+}
+
+.add-journal-button {
+  align-self: flex-end;
+  background-color: #c586ef;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 16px;
+  cursor: pointer;
 }
