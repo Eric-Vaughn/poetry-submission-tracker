@@ -11,7 +11,7 @@ const EditJournalForm = ({
     };
 
     return (
-        <>
+        <div className="edit-journal-form">
             <h2>
                 Editing{" "}
                 <span className="journal-name-editing-heading">
@@ -23,9 +23,9 @@ const EditJournalForm = ({
                 incomingJournal={journal}
                 handleSubmitLogic={handleSubmit}
                 handleCloseForm={handleCLoseEditForm}
-                classes="edit-journal-form"
+                classes=""
             />
-        </>
+        </div>
     );
 };
 
