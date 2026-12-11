@@ -38,7 +38,7 @@ const JournalsPage = ({ journalList }) => {
                     type="button"
                     text="+ Add"
                     handleClick={handleToggleForm}
-                    classes="new-button add-journal-button"
+                    classes="search-bar-row new-button add-journal-button"
                 />
             )}
 
