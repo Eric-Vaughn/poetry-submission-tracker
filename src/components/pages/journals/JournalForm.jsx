@@ -94,8 +94,8 @@ const JournalForm = ({
     };
 
     return (
-        <form className={classes} onSubmit={handleSubmit}>
-            <FormItem classes="journal-form-name">
+        <form className={`journal-form ${classes}`} onSubmit={handleSubmit}>
+            <FormItem classes="journal-form-item journal-form-name">
                 <Input
                     id="name"
                     text="Journal Name"
@@ -110,7 +110,7 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-times-published">
+            <FormItem classes="journal-form-item journal-form-times-published">
                 <Input
                     id="timesPublished"
                     text="Times Published"
@@ -123,7 +123,7 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-status">
+            <FormItem classes="journal-form-item journal-form-status">
                 <Input
                     id="status"
                     text="Status"
@@ -138,7 +138,7 @@ const JournalForm = ({
             </FormItem>
 
             {/* // TODO: Convert reading period into a calander-range input */}
-            <FormItem classes="journal-form-reading-period">
+            <FormItem classes="journal-form-item journal-form-reading-period">
                 <Input
                     id="readingPeriod"
                     text="Reading Period"
@@ -152,7 +152,7 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-notes">
+            <FormItem classes="journal-form-item journal-form-notes">
                 <Input
                     id="notes"
                     text="Notes"
@@ -161,7 +161,7 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-link-to-site">
+            <FormItem classes="journal-form-item journal-form-link-to-site">
                 <Input
                     id="linkToSite"
                     text="Link to Site"
@@ -175,19 +175,21 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <Button
-                id="journal-form-cancel-button"
-                type="button"
-                text="Cancel"
-                classes="cancel journal-form-cancel-button"
-                handleClick={handleCancelForm}
-            />
-            <Button
-                id="journal-form-submit-button"
-                type="submit"
-                text="Submit"
-                classes="journal-form-submit-button"
-            />
+            <div className="journal-form-button-container">
+                <Button
+                    id="journal-form-cancel-button"
+                    type="button"
+                    text="Cancel"
+                    classes="journal-form-button cancel journal-form-cancel-button"
+                    handleClick={handleCancelForm}
+                />
+                <Button
+                    id="journal-form-submit-button"
+                    type="submit"
+                    text="Submit"
+                    classes="journal-form-button journal-form-submit-button"
+                />
+            </div>
         </form>
     );
 };
