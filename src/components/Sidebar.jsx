@@ -1,5 +1,5 @@
 import "./sidebar.css";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const Sidebar = () => {
     return (
@@ -10,23 +10,17 @@ const Sidebar = () => {
                 </div>
                 <nav>
                     <ul className="nav-menu">
-                        <li className="nav-item active">
-                            <Link className="nav-link" to="/home">
-                                Home
-                            </Link>
-                        </li>
+                        <NavLink className="nav-link" to="/home">
+                            <li className="nav-item">Home</li>
+                        </NavLink>
 
-                        <li className="nav-item">
-                            <Link className="nav-link" to="/journals">
-                                Journals
-                            </Link>
-                        </li>
+                        <NavLink className="nav-link" to="/journals">
+                            <li className="nav-item">Journals</li>
+                        </NavLink>
 
-                        <li className="nav-item">
-                            <Link className="nav-link" to="/collections">
-                                Collections
-                            </Link>
-                        </li>
+                        <NavLink className="nav-link" to="/collections">
+                            <li className="nav-item">Collections</li>
+                        </NavLink>
                     </ul>
                 </nav>
             </aside>

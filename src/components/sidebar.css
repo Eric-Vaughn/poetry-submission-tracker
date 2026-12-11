@@ -52,6 +52,7 @@
 }
 
 .nav-menu .active {
+    border-radius: 12px;
     background-color: #edc8ff;
     font-weight: bold;
 }
