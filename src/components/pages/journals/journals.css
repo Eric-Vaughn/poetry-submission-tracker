@@ -106,3 +106,30 @@ main {
     font-weight: bold;
     cursor: pointer;
 }
+
+/* Journal Form(s) */
+
+.journal-form,
+.journal-form-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.journal-form,
+.edit-journal-form,
+.add-journal-form {
+    margin: 20px;
+    align-self: center;
+}
+
+.edit-journal-form h2,
+.add-journal-form h2,
+.journal-form-item {
+    padding: 2%;
+}
+
+.journal-form-button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+}
