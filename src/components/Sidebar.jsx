@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 const Sidebar = () => {
     return (
-        <div className="sidebar-container">
+        <header className="sidebar-container">
             <aside className="sidebar">
                 <div className="sidebar-logo">
                     <p>Add Logo Image Here</p>
@@ -30,7 +30,7 @@ const Sidebar = () => {
                     </ul>
                 </nav>
             </aside>
-        </div>
+        </header>
     );
 };
 
