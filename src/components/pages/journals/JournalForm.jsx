@@ -30,6 +30,12 @@ const JournalForm = ({
         linkToSiteRequired: "Please provide a link to the journal's website.",
     };
 
+    const statusOptions = [
+        {value: "open", text: "Open"},
+        {value: "closed", text: "Closed"},
+        {value: "submitted", text: "Submitted"}
+    ];
+
     const initialData = incomingJournal ? incomingJournal : defaultData;
 
     const [data, setData] = useState({ ...initialData });
