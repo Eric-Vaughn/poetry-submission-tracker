@@ -46,16 +46,16 @@ const JournalsPage = ({ journalList }) => {
                 <table className="journals-table">
                     <thead>
                         <tr className="journals-table-header-row">
-                            <th className="journals-table-header journal-name">
+                            <th className="journals-table-header journal-header-name">
                                 Journal
                             </th>
-                            <th className="journals-table-header journal-times-published">
+                            <th className="journals-table-header journal-header-times-published">
                                 Times published
                             </th>
-                            <th className="journals-table-header journal-status">
+                            <th className="journals-table-header journal-header-status">
                                 Status
                             </th>
-                            <th className="journals-table-header journal-reading-period">
+                            <th className="journals-table-header journal-header-reading-period">
                                 Reading period
                             </th>
                         </tr>
