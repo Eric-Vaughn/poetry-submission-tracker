@@ -115,17 +115,35 @@ main {
     flex-direction: column;
 }
 
-.journal-form,
+
 .edit-journal-form,
 .add-journal-form {
-    margin: 20px;
     align-self: center;
+    margin: 20px;
+    padding: 20px;
+    border: 2px solid #959595;
+
+    background-color: #fef;
+}
+
+.edit-journal-form Input,
+.add-journal-form Input {
+    border: 2px solid #959595;
+    background-color: #fef;
 }
 
 .edit-journal-form h2,
 .add-journal-form h2,
 .journal-form-item {
     padding: 2%;
+}
+
+.edit-journal-form h2,
+.add-journal-form h2 {
+    margin: 10px;
+    padding: 10px 30px;
+    border-radius: 12px;
+    background-color: #edc8ff;
 }
 
 .journal-form-button-container {
