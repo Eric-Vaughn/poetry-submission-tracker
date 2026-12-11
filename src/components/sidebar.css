@@ -55,3 +55,7 @@
     background-color: #edc8ff;
     font-weight: bold;
 }
+
+.nav-item .nav-link {
+    text-decoration: none;
+}
