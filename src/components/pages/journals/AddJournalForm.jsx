@@ -16,7 +16,7 @@ const AddJournalForm = ({
 
     return (
         <div className="add-journal-form">
-            <h2 className="add-journal-form-heading">Add a new Journal</h2>
+            <h2>Add a new Journal</h2>
             <JournalForm
                 handleSubmitLogic={handleSubmit}
                 handleCloseForm={handleCloseForm}
