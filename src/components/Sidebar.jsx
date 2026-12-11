@@ -10,20 +10,20 @@ const Sidebar = () => {
                 </div>
                 <nav>
                     <ul className="nav-menu">
-                        <li>
-                            <Link className="nav-item active" to="/home">
+                        <li className="nav-item active">
+                            <Link className="nav-link" to="/home">
                                 Home
                             </Link>
                         </li>
 
-                        <li>
-                            <Link className="nav-item" to="/journals">
+                        <li className="nav-item">
+                            <Link className="nav-link" to="/journals">
                                 Journals
                             </Link>
                         </li>
 
-                        <li>
-                            <Link className="nav-item" to="/collections">
+                        <li className="nav-item">
+                            <Link className="nav-link" to="/collections">
                                 Collections
                             </Link>
                         </li>
