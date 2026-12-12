@@ -134,7 +134,7 @@ main {
     border: none;
     border-radius: 6px;
     padding: 10px 16px;
-    background-color: #e5e5f5;
+    background-color: #eee;
     font-size: 14px;
     cursor: pointer;
 }
@@ -158,7 +158,6 @@ main {
     display: flex;
     flex-direction: column;
 }
-
 
 .edit-journal-form,
 .add-journal-form {
@@ -240,7 +239,7 @@ main {
 .detail-status-page-container {
     width: 80%;
     display: flex;
-    margin: 10px auto
+    margin: 10px auto;
 }
 
 .detail-page-status-badge {
@@ -249,4 +248,42 @@ main {
     border-radius: 9999px;
     padding: 4px 16px;
     text-transform: capitalize;
+}
+
+.journal-detail-info-block-container {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    margin: 10px auto;
+}
+
+.journal-detail-info-block-container ul {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    list-style: none;
+}
+
+.journal-detail-info-block {
+    width: 100%;
+    display: inline-block;
+    padding: 25px 8px;
+    background-color: #fef;
+}
+
+.journal-detail-notes-block {
+    width: 100%;
+    display: inline-block;
+    margin-top: 20px;
+    padding: 25px 8px;
+    background-color: #eee;
+    color: #333;
+}
+
+.journal-detail-info-block h2,
+.journal-detail-info-block p,
+.journal-detail-notes-block h2,
+.journal-detail-notes-block p {
+    font-size: medium;
+    font-weight: normal;
 }
