@@ -92,7 +92,7 @@ const CollectionForm = ({
 
     return (
         <form className={classes} onSubmit={handleSubmit}>
-            <FormItem classes="collection-form-name">
+            <FormItem classes="form-item collection-form-name">
                 <Input
                     id="name"
                     text="Collection Name"
@@ -107,7 +107,7 @@ const CollectionForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="collection-form-num-sent-to">
+            <FormItem classes="form-item collection-form-num-sent-to">
                 <Input
                     id="numSentTo"
                     text="Number of times this Collection has been sent"
@@ -120,7 +120,7 @@ const CollectionForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="collection-form-poems">
+            <FormItem classes="form-item collection-form-poems">
                 <Input
                     id="poems"
                     text="Poem titles to add"
