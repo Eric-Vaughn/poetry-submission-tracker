@@ -2,8 +2,6 @@
     display: flex;
 }
 
-/* Buttons */
-
 /* Common <form> styles */
 
 .form-item {
@@ -40,4 +38,31 @@
     padding: 10px 30px;
     border-radius: 12px;
     background-color: #edc8ff;
+}
+
+/* Common <button> styles */
+
+.form-cancel-submit-button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+}
+
+.form-button {
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-cancel-button {
+    background-color: #ff7373;
+    color: #5c1111;
+}
+
+.form-submit-button {
+    background-color: #c586ef;
 }
