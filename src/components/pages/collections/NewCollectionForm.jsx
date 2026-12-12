@@ -19,7 +19,7 @@ const NewCollectionForm = ({
             <CollectionForm
                 handleSubmitLogic={handleSubmit}
                 handleCloseForm={handleCloseForm}
-                classes="new-collection-form"
+                classes="add-form"
             />
         </>
     );

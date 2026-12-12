@@ -23,7 +23,7 @@ const EditCollectionForm = ({
                 incomingCollection={collection}
                 handleSubmitLogic={handleSubmit}
                 handleCloseForm={handleCLoseEditForm}
-                classes="edit-collection-form"
+                classes="edit-form"
             />
         </>
     );
