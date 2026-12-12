@@ -11,10 +11,10 @@ const EditCollectionForm = ({
     };
 
     return (
-        <>
+        <div className="edit-form">
             <h2>
                 Editing{" "}
-                <span className="collection-name-editing-heading">
+                <span className="collection-edit-form-heading">
                     {collection.name}
                 </span>{" "}
                 info
@@ -23,9 +23,9 @@ const EditCollectionForm = ({
                 incomingCollection={collection}
                 handleSubmitLogic={handleSubmit}
                 handleCloseForm={handleCLoseEditForm}
-                classes="edit-form"
+                classes=""
             />
-        </>
+        </div>
     );
 };
 
