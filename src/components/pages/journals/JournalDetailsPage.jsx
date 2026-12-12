@@ -41,11 +41,7 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
                         <h1>{journal.name}</h1>
                     </div>
                     {openEditForm ? (
-                        <EditJournalForm
-                            handleUpdateJournal={handleUpdateJournal}
-                            handleCLoseEditForm={handleToggleEditForm}
-                            journal={journal}
-                        />
+                        <></>
                     ) : (
                         <div className="detail-top-row-button-container">
                             <Button
@@ -65,6 +61,17 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
                         </div>
                     )}
                 </div>
+
+                {openEditForm ? (
+                    <EditJournalForm
+                        handleUpdateJournal={handleUpdateJournal}
+                        handleCLoseEditForm={handleToggleEditForm}
+                        journal={journal}
+                    />
+                ) : (
+                    <></>
+                )}
+
                 <div className="detail-status-page-container">
                     {/* //TODO: convert below <p> into a <StatusTag /> element */}
                     <p
