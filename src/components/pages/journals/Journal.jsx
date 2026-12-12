@@ -1,6 +1,8 @@
 import "./journals.css";
 import { Link } from "react-router";
 
+// TODO: add an "email" field to the <Journal> data structure/forms
+
 const Journal = ({ id, name, timesPublished, status, readingPeriod }) => {
     const statusLowerCase = status.trim().toLowerCase();
     const capitalizedStatus =
