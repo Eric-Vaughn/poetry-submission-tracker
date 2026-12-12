@@ -14,7 +14,9 @@ const Journal = ({ id, name, timesPublished, status, readingPeriod }) => {
                 {timesPublished}
             </td>
             <td className="journal-entry journal-status">
-                {capitalizedStatus}
+                <span className={`status-badge status-${statusLowerCase}`}>
+                    {capitalizedStatus}
+                </span>
             </td>
             <td className="journal-entry journal-reading-period">
                 {readingPeriod}

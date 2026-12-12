@@ -3,6 +3,7 @@ import FormItem from "../../forms/FormItem";
 import Input from "../../forms/input/Input";
 import InputErrorMessage from "../../forms/input/InputErrorMessage";
 import Button from "../../forms/input/Button";
+import Select from "../../forms/input/Select";
 
 const JournalForm = ({
     incomingJournal = null,
@@ -29,6 +30,12 @@ const JournalForm = ({
             "Times published cannot be a negative number.",
         linkToSiteRequired: "Please provide a link to the journal's website.",
     };
+
+    const statusOptions = [
+        {value: "open", text: "Open"},
+        {value: "closed", text: "Closed"},
+        {value: "submitted", text: "Submitted"}
+    ];
 
     const initialData = incomingJournal ? incomingJournal : defaultData;
 
@@ -94,8 +101,8 @@ const JournalForm = ({
     };
 
     return (
-        <form className={classes} onSubmit={handleSubmit}>
-            <FormItem classes="journal-form-name">
+        <form className={`journal-form ${classes}`} onSubmit={handleSubmit}>
+            <FormItem classes="journal-form-item journal-form-name">
                 <Input
                     id="name"
                     text="Journal Name"
@@ -110,7 +117,7 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-times-published">
+            <FormItem classes="journal-form-item journal-form-times-published">
                 <Input
                     id="timesPublished"
                     text="Times Published"
@@ -123,13 +130,15 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-status">
-                <Input
+            <FormItem classes="journal-form-item journal-form-status">
+                <Select
                     id="status"
                     text="Status"
                     value={data.status}
+                    placeholder="-- Select a status --"
                     required={true}
                     handleChange={handleFormDataChange}
+                    optionList={statusOptions}
                 />
                 <InputErrorMessage
                     hasError={hasErrors && !isStatusValid()}
@@ -138,7 +147,7 @@ const JournalForm = ({
             </FormItem>
 
             {/* // TODO: Convert reading period into a calander-range input */}
-            <FormItem classes="journal-form-reading-period">
+            <FormItem classes="journal-form-item journal-form-reading-period">
                 <Input
                     id="readingPeriod"
                     text="Reading Period"
@@ -152,7 +161,7 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-notes">
+            <FormItem classes="journal-form-item journal-form-notes">
                 <Input
                     id="notes"
                     text="Notes"
@@ -161,7 +170,7 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <FormItem classes="journal-form-link-to-site">
+            <FormItem classes="journal-form-item journal-form-link-to-site">
                 <Input
                     id="linkToSite"
                     text="Link to Site"
@@ -175,19 +184,21 @@ const JournalForm = ({
                 />
             </FormItem>
 
-            <Button
-                id="journal-form-cancel-button"
-                type="button"
-                text="Cancel"
-                classes="cancel journal-form-cancel-button"
-                handleClick={handleCancelForm}
-            />
-            <Button
-                id="journal-form-submit-button"
-                type="submit"
-                text="Submit"
-                classes="journal-form-submit-button"
-            />
+            <div className="journal-form-button-container">
+                <Button
+                    id="journal-form-cancel"
+                    type="button"
+                    text="Cancel"
+                    classes="journal-form-button cancel journal-form-cancel-button"
+                    handleClick={handleCancelForm}
+                />
+                <Button
+                    id="journal-form-submit"
+                    type="submit"
+                    text="Submit"
+                    classes="journal-form-button journal-form-submit-button"
+                />
+            </div>
         </form>
     );
 };

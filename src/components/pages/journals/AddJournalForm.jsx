@@ -15,14 +15,14 @@ const AddJournalForm = ({
     };
 
     return (
-        <>
+        <div className="add-journal-form">
             <h2>Add a new Journal</h2>
             <JournalForm
                 handleSubmitLogic={handleSubmit}
                 handleCloseForm={handleCloseForm}
                 classes=""
             />
-        </>
+        </div>
     );
 };
 

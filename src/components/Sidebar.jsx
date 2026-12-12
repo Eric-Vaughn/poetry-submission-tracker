@@ -1,36 +1,30 @@
 import "./sidebar.css";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const Sidebar = () => {
     return (
-        <div className="sidebar-container">
+        <header className="sidebar-container">
             <aside className="sidebar">
                 <div className="sidebar-logo">
                     <p>Add Logo Image Here</p>
                 </div>
                 <nav>
                     <ul className="nav-menu">
-                        <li>
-                            <Link className="nav-item active" to="/home">
-                                Home
-                            </Link>
-                        </li>
+                        <NavLink className="nav-link" to="/home">
+                            <li className="nav-item">Home</li>
+                        </NavLink>
 
-                        <li>
-                            <Link className="nav-item" to="/journals">
-                                Journals
-                            </Link>
-                        </li>
+                        <NavLink className="nav-link" to="/journals">
+                            <li className="nav-item">Journals</li>
+                        </NavLink>
 
-                        <li>
-                            <Link className="nav-item" to="/collections">
-                                Collections
-                            </Link>
-                        </li>
+                        <NavLink className="nav-link" to="/collections">
+                            <li className="nav-item">Collections</li>
+                        </NavLink>
                     </ul>
                 </nav>
             </aside>
-        </div>
+        </header>
     );
 };
 

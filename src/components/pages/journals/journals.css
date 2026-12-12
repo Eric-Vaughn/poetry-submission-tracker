@@ -4,6 +4,15 @@
     padding: 0px;
 }
 
+main {
+    display: flex;
+    flex-direction: column;
+    padding: 0px 2%;
+    border: 2px solid #959595;
+    border-top: 0px;
+    border-left: 0px;
+}
+
 .journals-table {
     border-collapse: collapse;
     text-align: left;
@@ -11,27 +20,154 @@
 
 .journals-table-header-row {
     background-color: #eee;
+    border: 2px solid #ddd;
+}
+
+.journal-entry {
+    border-bottom: 2px solid #ddd;
+}
+
+.journals-table-header {
+    padding: 10px 15px;
+}
+
+.journal-name,
+.journal-times-published,
+.journal-status,
+.journal-reading-period {
+    padding: 10px;
 }
 
 .journal-name {
-    padding: 10px;
+    padding-right: 100px;
+}
+
+.status-badge {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+
+.status-open {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-closed {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.status-submitted {
+    background-color: #dbeafe;
+    color: #1e40af;
 }
 
 /* Making a Journal's whole <table> row clickable */
 
 /* Make the row the anchor */
 .journals-table tbody tr {
-  position: relative;
+    position: relative;
 }
 
 .journals-table tbody tr:hover {
-  background-color: #f5f5f5;
+    background-color: #f5f5f5;
 }
 
 /* Stretch the link's ::after pseudo-element over the entire row */
 .journal-details-link::after {
-  content: "";
-  position: absolute;
-  inset: 0; /* Top, right, bottom, left = 0 */
-  z-index: 1;
+    content: "";
+    position: absolute;
+    inset: 0; /* Top, right, bottom, left = 0 */
+    z-index: 1;
+}
+
+.journal-details-link {
+    text-decoration: none;
+}
+
+.journal-details-link:visited {
+    color: #000;
+}
+
+.search-bar-row {
+    margin: 20px 10px;
+}
+
+.add-journal-button {
+    align-self: flex-end;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background-color: #c586ef;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Journal Form(s) */
+
+.journal-form,
+.journal-form-item {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.edit-journal-form,
+.add-journal-form {
+    max-width: 75%;
+    align-self: center;
+    margin: 20px;
+    padding: 20px;
+    border: 2px solid #959595;
+
+    background-color: #fef;
+}
+
+.edit-journal-form Input,
+.add-journal-form Input {
+    border: 2px solid #959595;
+    background-color: #fef;
+}
+
+.edit-journal-form h2,
+.add-journal-form h2,
+.journal-form-item {
+    padding: 2%;
+}
+
+.edit-journal-form h2,
+.add-journal-form h2 {
+    margin: 10px;
+    padding: 10px 30px;
+    border-radius: 12px;
+    background-color: #edc8ff;
+}
+
+.journal-form-button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+}
+
+.journal-form-button {
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.journal-form-cancel-button {
+    background-color: #ff7373;
+    color: #5c1111;
+}
+
+.journal-form-submit-button {
+    background-color: #c586ef;
 }
