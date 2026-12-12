@@ -1,3 +1,43 @@
 .app-page {
     display: flex;
 }
+
+/* Buttons */
+
+/* Common <form> styles */
+
+.form-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-form,
+.add-form {
+    max-width: 75%;
+    align-self: center;
+    margin: 10px auto;
+    padding: 20px;
+    border: 2px solid #959595;
+
+    background-color: #fef;
+}
+
+.edit-form Input,
+.add-form Input {
+    border: 2px solid #959595;
+    background-color: #fef;
+}
+
+.edit-form h2,
+.add-form h2,
+.form-item {
+    padding: 2%;
+}
+
+.edit-form h2,
+.add-form h2 {
+    margin: 10px;
+    padding: 10px 30px;
+    border-radius: 12px;
+    background-color: #edc8ff;
+}
