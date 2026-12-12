@@ -36,39 +36,43 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
     return (
         <main>
             <div className="detail-top-row-container">
-                <div className="heading">
-                    <h1>{journal.name}</h1>
-                </div>
-                {openEditForm ? (
-                    <EditJournalForm
-                        handleUpdateJournal={handleUpdateJournal}
-                        handleCLoseEditForm={handleToggleEditForm}
-                        journal={journal}
-                    />
-                ) : (
-                    <div className="detail-top-row-button-container">
-                        <Button
-                            id="journal-vist-site"
-                            type="button"
-                            text="Vist site"
-                            handleClick={handleVisitSiteButton}
-                            classes="default-button-styling detail-top-row-button"
-                        />
-                        <Button
-                            id="journal-edit-info"
-                            type="button"
-                            text="Edit info"
-                            handleClick={handleToggleEditForm}
-                            classes="default-button-styling detail-top-row-button"
-                        />
+                <div className="detail-heading-and-buttons-container">
+                    <div className="heading">
+                        <h1>{journal.name}</h1>
                     </div>
-                )}
-                {/* //TODO: convert below <p> into a <StatusTag /> element */}
-                <p
-                    className={`detail-page-status-badge status-${journal.status}`}
-                >
-                    {journal.status}
-                </p>
+                    {openEditForm ? (
+                        <EditJournalForm
+                            handleUpdateJournal={handleUpdateJournal}
+                            handleCLoseEditForm={handleToggleEditForm}
+                            journal={journal}
+                        />
+                    ) : (
+                        <div className="detail-top-row-button-container">
+                            <Button
+                                id="journal-vist-site"
+                                type="button"
+                                text="Vist site"
+                                handleClick={handleVisitSiteButton}
+                                classes="default-button-styling detail-top-row-button"
+                            />
+                            <Button
+                                id="journal-edit-info"
+                                type="button"
+                                text="Edit info"
+                                handleClick={handleToggleEditForm}
+                                classes="default-button-styling detail-top-row-button"
+                            />
+                        </div>
+                    )}
+                </div>
+                <div className="detail-status-page-container">
+                    {/* //TODO: convert below <p> into a <StatusTag /> element */}
+                    <p
+                        className={`detail-page-status-badge status-${journal.status}`}
+                    >
+                        {journal.status}
+                    </p>
+                </div>
             </div>
 
             <div className="journal-detail-info-block-container">

@@ -226,9 +226,21 @@ main {
 }
 
 .detail-top-row-button-container {
+    width: 80%;
     display: flex;
     justify-content: flex-end;
-    margin: 5px;
+}
+
+.detail-heading-and-buttons-container {
+    width: 80%;
+    display: flex;
+    margin: 10px auto;
+}
+
+.detail-status-page-container {
+    width: 80%;
+    display: flex;
+    margin: 10px auto
 }
 
 .detail-page-status-badge {
