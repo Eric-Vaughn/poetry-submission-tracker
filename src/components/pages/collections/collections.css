@@ -4,4 +4,53 @@
     padding: 0px;
 }
 
-/* //TODO: Stretch the link's ::after pseudo-element over the collection block */
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+    padding: 0px 2%;
+    border-top: 0px;
+    border-left: 0px;
+}
+
+.collection-page-top-row {
+    width: 80%;
+    display: flex;
+}
+
+.new-collection-top-row-button {
+    margin: 10px 10px 10px auto;
+}
+
+.collection-list {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0px auto;
+    gap: 20px;
+
+}
+
+.collection-details-link {
+    width: 48%;
+    height: 50%;
+    display: flex;
+    padding: 60px 20px;
+    text-decoration: none;
+    background-color: #fef;
+}
+
+.collection-details-link ul {
+    list-style: none;
+}
+
+.collection-block {
+    align-self: center;
+}
+
+.collection-name {
+    font-weight: bold;
+}
