@@ -119,19 +119,23 @@ const CollectionForm = ({
             </FormItem>
 
             <FormItem classes="form-item collection-form-poems">
-                <Input
-                    id="poems"
-                    text="Poem titles to add"
-                    value={poemTitleToAdd}
-                    handleChange={handleFormDataChange}
-                />
-                <Button
-                    id="add-poem-to-collection"
-                    type="button"
-                    text="Add"
-                    classes="form-button form-submit-button add-poem-to-collection-button"
-                    handleClick={updatePoemTitles}
-                />
+                <div className="collection-add-poem-field-and-button">
+                    <div>
+                        <Input
+                            id="poems"
+                            text="Poem titles to add"
+                            value={poemTitleToAdd}
+                            handleChange={handleFormDataChange}
+                        />
+                    </div>
+                    <Button
+                        id="add-poem-to-collection"
+                        type="button"
+                        text="Add"
+                        classes="form-button form-submit-button add-poem-to-collection-button"
+                        handleClick={updatePoemTitles}
+                    />
+                </div>
                 {data.poems ? (
                     <ul>
                         {data.poems.map((poem, index) => (
