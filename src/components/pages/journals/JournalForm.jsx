@@ -3,6 +3,7 @@ import FormItem from "../../forms/FormItem";
 import Input from "../../forms/input/Input";
 import InputErrorMessage from "../../forms/input/InputErrorMessage";
 import Button from "../../forms/input/Button";
+import Select from "../../forms/input/Select";
 
 const JournalForm = ({
     incomingJournal = null,
@@ -130,12 +131,14 @@ const JournalForm = ({
             </FormItem>
 
             <FormItem classes="journal-form-item journal-form-status">
-                <Input
+                <Select
                     id="status"
                     text="Status"
                     value={data.status}
+                    placeholder="-- Select a status --"
                     required={true}
                     handleChange={handleFormDataChange}
+                    optionList={statusOptions}
                 />
                 <InputErrorMessage
                     hasError={hasErrors && !isStatusValid()}
