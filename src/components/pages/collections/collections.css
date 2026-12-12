@@ -54,3 +54,17 @@ main {
 .collection-name {
     font-weight: bold;
 }
+
+/* Form buttons */
+
+.collection-edit-form-heading {
+    font-style: italic;
+}
+
+.collection-add-poem-field-and-button {
+    display: flex;
+}
+
+.poem-title-list-item {
+    display: flex;
+}
