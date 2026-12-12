@@ -5,16 +5,29 @@
 }
 
 main {
+    width: 100%;
     display: flex;
     flex-direction: column;
+    margin: 10px;
     padding: 0px 2%;
-    border: 2px solid #959595;
     border-top: 0px;
     border-left: 0px;
 }
 
+.heading {
+    width: 80%;
+    display: flex;
+    margin: 0 auto;
+}
+
+.heading h1 {
+    align-self: flex-start;
+}
+
 .journals-table {
+    width: 80%;
     border-collapse: collapse;
+    margin: 10px auto;
     text-align: left;
 }
 
@@ -42,12 +55,25 @@ main {
     padding-right: 100px;
 }
 
+.journal-times {
+    text-align: center;
+}
+
+.journal-header-reading-period,
+.journal-reading-period {
+    padding-left: 25px;
+}
+
+.journal-status {
+    text-align: center;
+}
+
 .status-badge {
     display: inline-block;
     width: 100%;
-    text-align: center;
-    padding: 4px 10px;
+    padding: 4px 8px;
     border-radius: 9999px;
+    text-align: center;
 }
 
 .status-open,
@@ -95,8 +121,12 @@ main {
     color: #000;
 }
 
+/* Top row formatting */
+
 .search-bar-row {
-    margin: 20px 10px;
+    width: 80%;
+    align-self: center;
+    display: flex;
 }
 
 .default-button-styling {
@@ -111,9 +141,10 @@ main {
 
 .add-journal-button {
     align-self: flex-end;
+    margin: 10px 0px 10px auto;
+    padding: 10px 16px;
     border: none;
     border-radius: 6px;
-    padding: 10px 16px;
     background-color: #c586ef;
     font-size: 14px;
     font-weight: bold;
@@ -133,7 +164,7 @@ main {
 .add-journal-form {
     max-width: 75%;
     align-self: center;
-    margin: 20px;
+    margin: 10px auto;
     padding: 20px;
     border: 2px solid #959595;
 
@@ -197,8 +228,17 @@ main {
 .detail-top-row-button-container {
     display: flex;
     justify-content: flex-end;
+    margin: 5px;
 }
 
-.detail-top-row-button {
+.detail-top-row-container p {
+    
+}
 
+.detail-page-status-badge {
+    width: fit-content;
+    display: inline-block;
+    border-radius: 9999px;
+    padding: 4px 16px;
+    text-transform: capitalize;
 }

@@ -26,21 +26,26 @@ const JournalsPage = ({ journalList }) => {
 
     return (
         <main>
-            {openForm ? (
-                <AddJournalForm
-                    handleCloseForm={handleToggleForm}
-                    makeNewJournal={setNewJournal}
-                    currentJournalId={currentJournalId}
-                />
-            ) : (
-                <Button
-                    id="add-journal"
-                    type="button"
-                    text="+ Add"
-                    handleClick={handleToggleForm}
-                    classes="search-bar-row new-button add-journal-button"
-                />
-            )}
+            <div className="heading">
+                <h1>Journals</h1>
+            </div>
+            <div className="search-bar-row">
+                {openForm ? (
+                    <AddJournalForm
+                        handleCloseForm={handleToggleForm}
+                        makeNewJournal={setNewJournal}
+                        currentJournalId={currentJournalId}
+                    />
+                ) : (
+                    <Button
+                        id="add-journal"
+                        type="button"
+                        text="+ Add"
+                        handleClick={handleToggleForm}
+                        classes="new-button add-journal-button"
+                    />
+                )}
+            </div>
 
             <div className="journals-page">
                 <table className="journals-table">

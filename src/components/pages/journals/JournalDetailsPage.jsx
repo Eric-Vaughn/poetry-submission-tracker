@@ -36,7 +36,9 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
     return (
         <main>
             <div className="detail-top-row-container">
-                <h1>{journal.name}</h1>
+                <div className="heading">
+                    <h1>{journal.name}</h1>
+                </div>
                 {openEditForm ? (
                     <EditJournalForm
                         handleUpdateJournal={handleUpdateJournal}
@@ -62,7 +64,11 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
                     </div>
                 )}
                 {/* //TODO: convert below <p> into a <StatusTag /> element */}
-                <p>{journal.status}</p>
+                <p
+                    className={`detail-page-status-badge status-${journal.status}`}
+                >
+                    {journal.status}
+                </p>
             </div>
 
             <div className="journal-detail-info-block-container">
