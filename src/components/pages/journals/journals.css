@@ -231,10 +231,6 @@ main {
     margin: 5px;
 }
 
-.detail-top-row-container p {
-    
-}
-
 .detail-page-status-badge {
     width: fit-content;
     display: inline-block;
