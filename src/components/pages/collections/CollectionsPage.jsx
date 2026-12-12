@@ -36,7 +36,7 @@ const CollectionsPage = ({ collectionList, setCollectionList }) => {
                     <Button
                         id="new-collection"
                         type="button"
-                        text="New collection"
+                        text="+ New collection"
                         handleClick={handleToggleForm}
                         classes="new-button new-collection-top-row-button"
                     />
