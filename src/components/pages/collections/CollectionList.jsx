@@ -2,7 +2,7 @@ import Collection from "./Collection";
 
 const CollectionList = ({ collections = [] }) => {
     return (
-        <>
+        <div className="collection-list">
             {collections.map((collection) => (
                 <Collection
                     key={collection.id}
@@ -12,7 +12,7 @@ const CollectionList = ({ collections = [] }) => {
                     numSentTo={collection.numSentTo}
                 />
             ))}
-        </>
+        </div>
     );
 };
 
