@@ -17,6 +17,7 @@ main {
 .collection-page-top-row {
     width: 80%;
     display: flex;
+    align-self: center;
 }
 
 .new-collection-top-row-button {
