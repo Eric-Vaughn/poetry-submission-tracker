@@ -44,27 +44,29 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
                         journal={journal}
                     />
                 ) : (
-                    <>
+                    <div className="detail-top-row-button-container">
                         <Button
                             id="journal-vist-site"
                             type="button"
                             text="Vist site"
                             handleClick={handleVisitSiteButton}
-                            className="detail-top-row-button"
+                            classes="default-button-styling detail-top-row-button"
                         />
                         <Button
                             id="journal-edit-info"
                             type="button"
                             text="Edit info"
                             handleClick={handleToggleEditForm}
-                            className="detail-top-row-button"
+                            classes="default-button-styling detail-top-row-button"
                         />
-                    </>
+                    </div>
                 )}
                 {/* //TODO: convert below <p> into a <StatusTag /> element */}
                 <p>{journal.status}</p>
+            </div>
 
-                <ul className="journal-detail-info-block-container">
+            <div className="journal-detail-info-block-container">
+                <ul>
                     <li className="journal-detail-info-block">
                         <h2>Reading period</h2>
                         <p>{journal.readingPeriod}</p>

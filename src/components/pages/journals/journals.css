@@ -99,6 +99,16 @@ main {
     margin: 20px 10px;
 }
 
+.default-button-styling {
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background-color: #e5e5f5;
+    font-size: 14px;
+    cursor: pointer;
+}
+
 .add-journal-button {
     align-self: flex-end;
     border: none;
@@ -175,4 +185,20 @@ main {
 
 .journal-form-submit-button {
     background-color: #c586ef;
+}
+
+/* JournalDetailsPage */
+
+.detail-top-row-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-top-row-button-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.detail-top-row-button {
+
 }
