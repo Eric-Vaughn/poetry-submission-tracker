@@ -148,7 +148,7 @@ const CollectionForm = ({
                                     id={`remove-poem-${data.poems.at(index)}-${index}-from-collection`}
                                     type="button"
                                     text="remove"
-                                    classes="form-button remove-poem-title-from-collection-button"
+                                    classes="form-button form-cancel-button remove-poem-title-from-collection-button"
                                     handleClick={() =>
                                         handleRemovePoemTitle(index)
                                     }
