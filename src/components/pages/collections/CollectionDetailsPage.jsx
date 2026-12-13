@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import EditCollectionForm from "./EditCollectionForm";
 import Button from "../../forms/input/Button";
 
@@ -7,6 +7,8 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
     const [openEditCollectionForm, setOpenEditCollectionForm] = useState(false);
 
     const { id } = useParams();
+
+    const navigate = useNavigate();
 
     const collection = collectionList.find(
         (collection) => String(collection.id) === id,
@@ -18,6 +20,14 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
             <p>ERROR: Collection does not exist.</p>
         );
     }
+
+    const handleDeleteCollection = () => {
+        setCollectionList((prevCollection) =>
+            prevCollection.filter((currCollection) => currCollection.id !== collection.id),
+        );
+
+        navigate("/collections", { replace: true });
+    };
 
     const handleToggleEditForm = () => {
         setOpenEditCollectionForm((prevOpenForm) => !prevOpenForm);
@@ -41,6 +51,13 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
                     <></>
                 ) : (
                     <div className="collection-detail-top-row-buttons">
+                        <Button
+                            id="collection-delete"
+                            type="button"
+                            text="Delete"
+                            handleClick={handleDeleteCollection}
+                            classes="default-button-styling detail-top-row-button collection-delete-button"
+                        />
                         <Button
                             id="collection-edit-info"
                             type="button"
