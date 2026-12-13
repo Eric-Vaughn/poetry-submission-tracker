@@ -189,14 +189,14 @@ const JournalForm = ({
                     id="journal-form-cancel"
                     type="button"
                     text="Cancel"
-                    classes="journal-form-button cancel journal-form-cancel-button"
+                    classes="form-button form-cancel-button"
                     handleClick={handleCancelForm}
                 />
                 <Button
                     id="journal-form-submit"
                     type="submit"
                     text="Submit"
-                    classes="journal-form-button journal-form-submit-button"
+                    classes="form-button form-submit-button"
                 />
             </div>
         </form>

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import "./journals.css";
 import Button from "../../forms/input/Button";
 import AddJournalForm from "./AddJournalForm";
 import JournalList from "./JournalList";

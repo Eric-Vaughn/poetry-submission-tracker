@@ -129,28 +129,6 @@ main {
     display: flex;
 }
 
-.default-button-styling {
-    margin-left: 10px;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 16px;
-    background-color: #eee;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.new-button {
-    align-self: flex-end;
-    margin: 10px 0px 10px auto;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 6px;
-    background-color: #c586ef;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
 /* Journal Form(s) */
 
 .journal-form,
@@ -198,25 +176,6 @@ main {
     padding-top: 10px;
 }
 
-.journal-form-button {
-    margin-left: 10px;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.journal-form-cancel-button {
-    background-color: #ff7373;
-    color: #5c1111;
-}
-
-.journal-form-submit-button {
-    background-color: #c586ef;
-}
-
 /* JournalDetailsPage */
 
 .detail-top-row-container {
@@ -234,12 +193,6 @@ main {
     width: 80%;
     display: flex;
     margin: 10px auto;
-}
-
-.journal-delete-button {
-    border: 2px solid #808080;
-    background-color: #ff7373;
-    color: #5c1111;
 }
 
 .detail-status-page-container {

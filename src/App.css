@@ -66,3 +66,32 @@
 .form-submit-button {
     background-color: #c586ef;
 }
+
+/* Buttons */
+
+.default-button-styling {
+    margin-left: 10px;
+    border: 2px solid #d1d1d1;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background-color: #eee;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.new-button {
+    align-self: flex-end;
+    margin: 10px 0px 10px auto;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #c586ef;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-button {
+    background-color: #ffd1d1;
+    color: #5c1111;
+}

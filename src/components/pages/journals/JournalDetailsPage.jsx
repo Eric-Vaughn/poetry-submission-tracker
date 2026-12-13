@@ -59,7 +59,7 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
                                 type="button"
                                 text="Delete"
                                 handleClick={handleDeleteJournal}
-                                classes="default-button-styling detail-top-row-button journal-delete-button"
+                                classes="default-button-styling detail-top-row-button delete-button"
                             />
                             <Button
                                 id="journal-vist-site"
