@@ -67,14 +67,16 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
                 {collection.numSentTo} journals
             </p>
 
-            <h2>Poems</h2>
-            <ul>
-                {collection.poems.map((poem, index) => (
-                    <li key={`collection-${collection.id}-poem-${index}`}>
-                        {poem}
-                    </li>
-                ))}
-            </ul>
+            <div className="collection-detail-poem-list">
+                <h2>Poems</h2>
+                <ul>
+                    {collection.poems.map((poem, index) => (
+                        <li key={`collection-${collection.id}-poem-${index}`}>
+                            {poem}
+                        </li>
+                    ))}
+                </ul>
+            </div>
         </main>
     );
 };

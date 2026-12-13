@@ -98,7 +98,7 @@ main {
 
 .default-button-styling {
     margin-left: 10px;
-    border: none;
+    border: 2px solid #d1d1d1;
     border-radius: 6px;
     padding: 10px 16px;
     background-color: #eee;
@@ -110,4 +110,29 @@ main {
     width: 80%;
     display: flex;
     margin: 0 auto;
+}
+
+.collection-detail-glance-info {
+    margin-top: 16px;
+}
+
+.collection-detail-poem-list {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.collection-detail-poem-list h2 {
+    margin-top: 40px;
+}
+
+.collection-detail-poem-list ul {
+    list-style: none;
+}
+
+.collection-detail-poem-list li {
+    margin-top: 20px;
+    padding: 20px 10px;
+    background-color: #fef;
 }
