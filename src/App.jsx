@@ -1,4 +1,6 @@
 import "./App.css";
+import "./components/pages/journals/journals.css"
+import "./components/pages/collections/collections.css"
 import { Navigate, Route, Routes } from "react-router";
 import { useState } from "react";
 import JournalsPage from "./components/pages/journals/JournalsPage";

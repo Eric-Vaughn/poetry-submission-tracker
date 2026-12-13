@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import "./collections.css";
 import Button from "../../forms/input/Button";
 import NewCollectionForm from "./NewCollectionForm";
 import CollectionList from "./CollectionList";
