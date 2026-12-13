@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useState } from "react";
 import Button from "../../forms/input/Button";
 import EditJournalForm from "./EditJournalForm";
@@ -8,6 +8,8 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
 
     const { id } = useParams();
 
+    const navigate = useNavigate();
+
     const journal = journalList.find((journal) => String(journal.id) === id);
 
     if (!journal) {
@@ -16,6 +18,14 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
             <p>ERROR: Journal does not exist.</p>
         );
     }
+
+    const handleDeleteJournal = () => {
+        setJournalList((prevJournals) =>
+            prevJournals.filter((currJournal) => currJournal.id !== journal.id),
+        );
+
+        navigate("/journals", { replace: true });
+    };
 
     const handleVisitSiteButton = () => {
         window.open(journal.linkToSite, "_blank", "noopener,noreferrer");
@@ -44,6 +54,13 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
                         <></>
                     ) : (
                         <div className="detail-top-row-button-container">
+                            <Button
+                                id="journal-delete"
+                                type="button"
+                                text="Delete"
+                                handleClick={handleDeleteJournal}
+                                classes="default-button-styling detail-top-row-button journal-delete-button"
+                            />
                             <Button
                                 id="journal-vist-site"
                                 type="button"
