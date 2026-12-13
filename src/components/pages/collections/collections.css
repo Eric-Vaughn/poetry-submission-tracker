@@ -67,4 +67,13 @@ main {
 
 .poem-title-list-item {
     display: flex;
+    margin: 5px;
+    align-items: center;
+    list-style: none;
+}
+
+.remove-poem-title-from-collection-button {
+    margin: 10px;
+    padding: 5px 10px;
+    scale: 85%;
 }
