@@ -236,6 +236,12 @@ main {
     margin: 10px auto;
 }
 
+.journal-delete-button {
+    border: 2px solid #808080;
+    background-color: #ff7373;
+    color: #5c1111;
+}
+
 .detail-status-page-container {
     width: 80%;
     display: flex;
