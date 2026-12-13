@@ -56,7 +56,7 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
                             type="button"
                             text="Delete"
                             handleClick={handleDeleteCollection}
-                            classes="default-button-styling detail-top-row-button collection-delete-button"
+                            classes="default-button-styling detail-top-row-button delete-button"
                         />
                         <Button
                             id="collection-edit-info"

@@ -96,21 +96,6 @@ main {
     justify-content: space-between;
 }
 
-.default-button-styling {
-    margin-left: 10px;
-    border: 2px solid #d1d1d1;
-    border-radius: 6px;
-    padding: 10px 16px;
-    background-color: #eee;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.collection-delete-button {
-    background-color: #ffd1d1;
-    color: #5c1111;
-}
-
 .collection-detail-glance-info {
     width: 80%;
     display: flex;
