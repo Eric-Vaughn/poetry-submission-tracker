@@ -30,7 +30,11 @@ const Select = ({
                 )}
 
                 {optionList.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <option
+                        key={option.value}
+                        value={option.value}
+                        className={`journal-form-status-${option.value}`}
+                    >
                         {option.text}
                     </option>
                 ))}

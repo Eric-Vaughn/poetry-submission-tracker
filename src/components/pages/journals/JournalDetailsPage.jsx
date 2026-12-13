@@ -36,7 +36,32 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
     return (
         <main>
             <div className="detail-top-row-container">
-                <h1>{journal.name}</h1>
+                <div className="detail-heading-and-buttons-container">
+                    <div className="heading">
+                        <h1>{journal.name}</h1>
+                    </div>
+                    {openEditForm ? (
+                        <></>
+                    ) : (
+                        <div className="detail-top-row-button-container">
+                            <Button
+                                id="journal-vist-site"
+                                type="button"
+                                text="Vist site"
+                                handleClick={handleVisitSiteButton}
+                                classes="default-button-styling detail-top-row-button"
+                            />
+                            <Button
+                                id="journal-edit-info"
+                                type="button"
+                                text="Edit info"
+                                handleClick={handleToggleEditForm}
+                                classes="default-button-styling detail-top-row-button"
+                            />
+                        </div>
+                    )}
+                </div>
+
                 {openEditForm ? (
                     <EditJournalForm
                         handleUpdateJournal={handleUpdateJournal}
@@ -44,27 +69,21 @@ const JournalDetailsPage = ({ journalList, setJournalList }) => {
                         journal={journal}
                     />
                 ) : (
-                    <>
-                        <Button
-                            id="journal-vist-site"
-                            type="button"
-                            text="Vist site"
-                            handleClick={handleVisitSiteButton}
-                            className="detail-top-row-button"
-                        />
-                        <Button
-                            id="journal-edit-info"
-                            type="button"
-                            text="Edit info"
-                            handleClick={handleToggleEditForm}
-                            className="detail-top-row-button"
-                        />
-                    </>
+                    <></>
                 )}
-                {/* //TODO: convert below <p> into a <StatusTag /> element */}
-                <p>{journal.status}</p>
 
-                <ul className="journal-detail-info-block-container">
+                <div className="detail-status-page-container">
+                    {/* //TODO: convert below <p> into a <StatusTag /> element */}
+                    <p
+                        className={`detail-page-status-badge status-${journal.status}`}
+                    >
+                        {journal.status}
+                    </p>
+                </div>
+            </div>
+
+            <div className="journal-detail-info-block-container">
+                <ul>
                     <li className="journal-detail-info-block">
                         <h2>Reading period</h2>
                         <p>{journal.readingPeriod}</p>

@@ -1,6 +1,8 @@
 import "./journals.css";
 import { Link } from "react-router";
 
+// TODO: add an "email" field to the <Journal> data structure/forms
+
 const Journal = ({ id, name, timesPublished, status, readingPeriod }) => {
     const statusLowerCase = status.trim().toLowerCase();
     const capitalizedStatus =
@@ -8,17 +10,17 @@ const Journal = ({ id, name, timesPublished, status, readingPeriod }) => {
 
     return (
         <tr className="journal-entry">
-            <td className="journal-entry journal-name">
+            <td className="journal-name">
                 <Link to={`/journals/details/${id}`} className="journal-details-link">{name}</Link></td>
-            <td className="journal-entry journal-times-published">
+            <td className="journal-times-published">
                 {timesPublished}
             </td>
-            <td className="journal-entry journal-status">
+            <td className="journal-status">
                 <span className={`status-badge status-${statusLowerCase}`}>
                     {capitalizedStatus}
                 </span>
             </td>
-            <td className="journal-entry journal-reading-period">
+            <td className="journal-reading-period">
                 {readingPeriod}
             </td>
         </tr>
