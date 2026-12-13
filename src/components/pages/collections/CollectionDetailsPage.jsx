@@ -35,7 +35,23 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
 
     return (
         <main>
-            <h1>{collection.name}</h1>
+            <div className="collection-detail-top-row">
+                <h1>{collection.name}</h1>
+                {openEditCollectionForm ? (
+                    <></>
+                ) : (
+                    <div className="collection-detail-top-row-buttons">
+                        <Button
+                            id="collection-edit-info"
+                            type="button"
+                            text="Edit"
+                            handleClick={handleToggleEditForm}
+                            classes="default-button-styling detail-top-row-edit-button"
+                        />
+                    </div>
+                )}
+            </div>
+
             {openEditCollectionForm ? (
                 <EditCollectionForm
                     handleUpdateCollection={handleUpdateCollection}
@@ -43,15 +59,7 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
                     collection={collection}
                 />
             ) : (
-                <>
-                    <Button
-                        id="collection-edit-info"
-                        type="button"
-                        text="Edit"
-                        handleClick={handleToggleEditForm}
-                        className="detail-top-row-button"
-                    />
-                </>
+                <></>
             )}
 
             <p className="collection-detail-glance-info">
@@ -59,14 +67,16 @@ const CollectionDetailsPage = ({ collectionList, setCollectionList }) => {
                 {collection.numSentTo} journals
             </p>
 
-            <h2>Poems</h2>
-            <ul>
-                {collection.poems.map((poem, index) => (
-                    <li key={`collection-${collection.id}-poem-${index}`}>
-                        {poem}
-                    </li>
-                ))}
-            </ul>
+            <div className="collection-detail-poem-list">
+                <h2>Poems</h2>
+                <ul>
+                    {collection.poems.map((poem, index) => (
+                        <li key={`collection-${collection.id}-poem-${index}`}>
+                            {poem}
+                        </li>
+                    ))}
+                </ul>
+            </div>
         </main>
     );
 };

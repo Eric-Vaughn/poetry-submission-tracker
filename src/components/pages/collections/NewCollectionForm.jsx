@@ -14,14 +14,14 @@ const NewCollectionForm = ({
         handleCloseForm();
     };
     return (
-        <>
+        <div className="add-form add-collection-form">
             <h2>Add a new Collection</h2>
             <CollectionForm
                 handleSubmitLogic={handleSubmit}
                 handleCloseForm={handleCloseForm}
                 classes=""
             />
-        </>
+        </div>
     );
 };
 

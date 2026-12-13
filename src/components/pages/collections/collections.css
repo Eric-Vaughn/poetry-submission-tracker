@@ -4,4 +4,135 @@
     padding: 0px;
 }
 
-/* //TODO: Stretch the link's ::after pseudo-element over the collection block */
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+    padding: 0px 2%;
+    border-top: 0px;
+    border-left: 0px;
+}
+
+.collection-page-top-row {
+    width: 80%;
+    display: flex;
+    align-self: center;
+}
+
+.new-collection-top-row-button {
+    margin: 10px 10px 10px auto;
+}
+
+.collection-list {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0px auto;
+    gap: 20px;
+}
+
+.collection-details-link {
+    width: 48%;
+    height: 50%;
+    display: flex;
+    padding: 60px 20px;
+    text-decoration: none;
+    background-color: #fef;
+}
+
+.collection-details-link ul {
+    list-style: none;
+}
+
+.collection-block {
+    align-self: center;
+}
+
+.collection-name {
+    font-weight: bold;
+}
+
+/* Form styling */
+
+.edit-collection-form h2,
+.add-collection-form h2 {
+    text-align: center;
+}
+.collection-edit-form-heading {
+    font-style: italic;
+}
+
+.collection-add-poem-field-and-button {
+    display: flex;
+}
+
+.poem-title-list-item {
+    display: flex;
+    margin: 5px;
+    align-items: center;
+    list-style: none;
+}
+
+.remove-poem-title-from-collection-button {
+    margin: 10px;
+    padding: 5px 10px;
+    scale: 85%;
+}
+
+/* Collection's Detail's Page */
+
+.collection-detail-top-row {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+.collection-detail-top-row-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.default-button-styling {
+    margin-left: 10px;
+    border: 2px solid #d1d1d1;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background-color: #eee;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.collection-detail-glance-info {
+    width: 80%;
+    display: flex;
+    margin: 0 auto;
+}
+
+.collection-detail-glance-info {
+    margin-top: 16px;
+}
+
+.collection-detail-poem-list {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.collection-detail-poem-list h2 {
+    margin-top: 40px;
+}
+
+.collection-detail-poem-list ul {
+    list-style: none;
+}
+
+.collection-detail-poem-list li {
+    margin-top: 20px;
+    padding: 20px 10px;
+    background-color: #fef;
+}

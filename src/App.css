@@ -1,3 +1,68 @@
 .app-page {
     display: flex;
 }
+
+/* Common <form> styles */
+
+.form-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-form,
+.add-form {
+    max-width: 75%;
+    align-self: center;
+    margin: 10px auto;
+    padding: 20px;
+    border: 2px solid #959595;
+
+    background-color: #fef;
+}
+
+.edit-form Input,
+.add-form Input {
+    border: 2px solid #959595;
+    background-color: #fef;
+}
+
+.edit-form h2,
+.add-form h2,
+.form-item {
+    padding: 2%;
+}
+
+.edit-form h2,
+.add-form h2 {
+    margin: 10px;
+    padding: 10px 30px;
+    border-radius: 12px;
+    background-color: #edc8ff;
+}
+
+/* Common <button> styles */
+
+.form-cancel-submit-button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+}
+
+.form-button {
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-cancel-button {
+    background-color: #ff7373;
+    color: #5c1111;
+}
+
+.form-submit-button {
+    background-color: #c586ef;
+}
