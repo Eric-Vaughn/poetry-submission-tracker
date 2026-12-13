@@ -11,7 +11,7 @@ const EditCollectionForm = ({
     };
 
     return (
-        <div className="edit-form">
+        <div className="edit-form edit-collection-form">
             <h2>
                 Editing{" "}
                 <span className="collection-edit-form-heading">

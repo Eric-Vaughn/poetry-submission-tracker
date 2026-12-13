@@ -55,8 +55,12 @@ main {
     font-weight: bold;
 }
 
-/* Form buttons */
+/* Form styling */
 
+.edit-collection-form h2,
+.add-collection-form h2 {
+    text-align: center;
+}
 .collection-edit-form-heading {
     font-style: italic;
 }
@@ -77,3 +81,6 @@ main {
     padding: 5px 10px;
     scale: 85%;
 }
+
+/* Collection's Detail's Page */
+
