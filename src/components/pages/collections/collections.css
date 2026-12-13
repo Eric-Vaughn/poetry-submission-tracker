@@ -84,3 +84,30 @@ main {
 
 /* Collection's Detail's Page */
 
+.collection-detail-top-row {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+.collection-detail-top-row-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.default-button-styling {
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background-color: #eee;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.collection-detail-glance-info {
+    width: 80%;
+    display: flex;
+    margin: 0 auto;
+}
