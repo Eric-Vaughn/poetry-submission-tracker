@@ -1,6 +1,7 @@
 import "./App.css";
-import "./components/pages/journals/journals.css"
-import "./components/pages/collections/collections.css"
+import "./components/footer.css"
+import "./components/pages/journals/journals.css";
+import "./components/pages/collections/collections.css";
 import { Navigate, Route, Routes } from "react-router";
 import { useState } from "react";
 import JournalsPage from "./components/pages/journals/JournalsPage";
@@ -12,6 +13,7 @@ import mockCollectionsList from "./mocks/CollectionEntryMocks.json";
 import CollectionDetailsPage from "./components/pages/collections/CollectionDetailsPage";
 import HomePage from "./components/pages/HomePage";
 import AboutPage from "./components/pages/AboutPage";
+import Footer from "./components/Footer";
 
 function App() {
     const [journalList, setJournalList] = useState(mockJournalsList);
@@ -22,14 +24,8 @@ function App() {
             <div className="app-page">
                 <Sidebar />
                 <Routes>
-                    <Route 
-                        path="/home"
-                        element={<HomePage />}
-                    />
-                    <Route 
-                    path="/about"
-                    element={<AboutPage />}
-                    />
+                    <Route path="/home" element={<HomePage />} />
+                    <Route path="/about" element={<AboutPage />} />
                     <Route
                         path="/journals"
                         element={<JournalsPage journalList={journalList} />}
@@ -65,6 +61,7 @@ function App() {
                     <Route path="*" element={<Navigate to="/home" />} />
                 </Routes>
             </div>
+            <Footer />
         </>
     );
 }
