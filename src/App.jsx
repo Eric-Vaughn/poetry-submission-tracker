@@ -12,6 +12,7 @@ import mockCollectionsList from "./mocks/CollectionEntryMocks.json";
 import CollectionDetailsPage from "./components/pages/collections/CollectionDetailsPage";
 import HomePage from "./components/pages/HomePage";
 import AboutPage from "./components/pages/AboutPage";
+import Footer from "./components/Footer";
 
 function App() {
     const [journalList, setJournalList] = useState(mockJournalsList);
@@ -64,6 +65,7 @@ function App() {
 
                     <Route path="*" element={<Navigate to="/home" />} />
                 </Routes>
+                <Footer />
             </div>
         </>
     );

@@ -1,8 +1,8 @@
 const Footer = () => {
     return (
-        <>
-            
-        </>
+        <footer>
+            <h2>Hello</h2>
+        </footer>
     );
 };
 
