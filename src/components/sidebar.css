@@ -17,7 +17,7 @@
     flex-direction: column;
     padding: 1rem 1rem;
     border-right: 2px solid #959595;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 .sidebar-logo-container {

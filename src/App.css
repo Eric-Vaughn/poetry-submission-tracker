@@ -8,7 +8,6 @@ main {
     width: 100%;
     display: flex;
     flex-direction: column;
-    flex: 1;
     margin: 10px;
     padding: 0px 2%;
     border-top: 0px;
@@ -160,14 +159,4 @@ main {
 .delete-button {
     background-color: #ffd1d1;
     color: #5c1111;
-}
-
-@media (max-width: 767px) {
-    .app-page {
-        flex-direction: column;
-    }
-
-    main {
-        padding-bottom: 50px;
-    }
 }
