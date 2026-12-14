@@ -18,6 +18,21 @@ main {
     display: flex;
 }
 
+/* Site-wide links */
+.normal-link:link,
+.normal-link:visited {
+    text-decoration: none;
+    font-style: italic;
+    color: #ad39fa;
+}
+
+.normal-link:hover,
+.normal-link:active {
+    text-decoration: underline;
+    font-style: normal;
+    color: #2c4ee6;
+}
+
 /* Common <form> styles */
 
 .form-item {

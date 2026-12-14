@@ -22,20 +22,6 @@
     font-size: large;
 }
 
-.home-page-link:link,
-.home-page-link:visited {
-    text-decoration: none;
-    font-style: italic;
-    color: #ad39fa;
-}
-
-.home-page-link:hover,
-.home-page-link:active {
-    text-decoration: underline;
-    font-style: normal;
-    color: #2c4ee6;
-}
-
 @media (max-width: 767px) {
     .text-block {
         display: flex;
