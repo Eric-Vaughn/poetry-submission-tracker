@@ -1,4 +1,3 @@
-import "./sidebar.css";
 import { Link, NavLink } from "react-router";
 import logo from "../assets/poetry-submission-tracker-logo-ai-generated.png";
 
