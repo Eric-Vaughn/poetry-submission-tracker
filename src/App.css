@@ -160,3 +160,13 @@ main {
     background-color: #ffd1d1;
     color: #5c1111;
 }
+
+@media (max-width: 767px) {
+    .app-page {
+        flex-direction: column;
+    }
+
+    main {
+        padding-bottom: 50px;
+    }
+}
