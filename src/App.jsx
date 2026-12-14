@@ -1,5 +1,6 @@
 import "./App.css";
-import "./components/footer.css"
+import "./components/sidebar.css";
+import "./components/footer.css";
 import "./components/pages/journals/journals.css";
 import "./components/pages/collections/collections.css";
 import { Navigate, Route, Routes } from "react-router";
