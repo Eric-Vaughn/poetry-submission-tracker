@@ -1,31 +1,101 @@
 [
     {
         "id": "0",
-        "name": "Mock Journal 1",
+        "name": "Missour's Pages",
         "timesPublished": "1",
         "status": "submitted",
         "readingPeriod": "Sep 1 to Nov 30",
         "notes": "2-3 poems per submission.",
         "linkToSite": "https://google.com/"
     },
-
     {
         "id": "1",
-        "name": "Mock Journal 2",
+        "name": "Never Enough Ink",
         "timesPublished": "0",
         "status": "closed",
         "readingPeriod": "Jan 1 to Mar 31",
         "notes": "This is a mock note.",
         "linkToSite": "https://google.com/"
     },
-
     {
         "id": "2",
-        "name": "Mock Journal 3",
+        "name": "Somewhere to Read",
         "timesPublished": "0",
-        "status": "closed",
+        "status": "open",
         "readingPeriod": "Oct 1 to Dec 31",
         "notes": "This is a mock note. 2-3 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "3",
+        "name": "Armchairs and Lamplight",
+        "timesPublished": "2",
+        "status": "open",
+        "readingPeriod": "Dec 1 to Feb 28",
+        "notes": "Cozy, winter-focused poetry journal. 3-4 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "4",
+        "name": "The Coffee Stain",
+        "timesPublished": "1",
+        "status": "closed",
+        "readingPeriod": "year-round",
+        "notes": "Open mic nights every Wednesday. 3-4 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "5",
+        "name": "Pop-up Poem Book",
+        "timesPublished": "0",
+        "status": "closed",
+        "readingPeriod": "Jan 1 to Mar 31",
+        "notes": "This is a mock note. 3-4 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "6",
+        "name": "Pilby's Books & Zines",
+        "timesPublished": "0",
+        "status": "closed",
+        "readingPeriod": "Mar 1 to May 31",
+        "notes": "Pilby is nice. 1-2 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "7",
+        "name": "Cicada Songs",
+        "timesPublished": "1",
+        "status": "submitted",
+        "readingPeriod": "Jan 1 to Jun 30",
+        "notes": "Pilby is nice. 1-2 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "8",
+        "name": "Show-Me Sonnets",
+        "timesPublished": "3",
+        "status": "submitted",
+        "readingPeriod": "year-round",
+        "notes": "Sonnets only. 1-4 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "9",
+        "name": "Lock & Dam Literary",
+        "timesPublished": "1",
+        "status": "closed",
+        "readingPeriod": "Jun 1 to Sept 30",
+        "notes": "1-2 poems per submission.",
+        "linkToSite": "https://google.com/"
+    },
+    {
+        "id": "10",
+        "name": "Reader's Archway",
+        "timesPublished": "0",
+        "status": "submitted",
+        "readingPeriod": "Aug 1 to Dec 1",
+        "notes": "Encourages \"St. Louis area focused\" poems. 1-3 poems per submission.",
         "linkToSite": "https://google.com/"
     }
 ]

@@ -97,11 +97,9 @@
     z-index: 1;
 }
 
-.journal-details-link {
-    text-decoration: none;
-}
-
+.journal-details-link:link,
 .journal-details-link:visited {
+    text-decoration: none;
     color: #000;
 }
 
