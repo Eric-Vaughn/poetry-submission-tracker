@@ -10,6 +10,7 @@ import CollectionsPage from "./components/pages/collections/CollectionsPage";
 import mockJournalsList from "./mocks/JournalEntryMocks.json";
 import mockCollectionsList from "./mocks/CollectionEntryMocks.json";
 import CollectionDetailsPage from "./components/pages/collections/CollectionDetailsPage";
+import HomePage from "./components/pages/HomePage";
 
 function App() {
     const [journalList, setJournalList] = useState(mockJournalsList);
@@ -20,6 +21,10 @@ function App() {
             <div className="app-page">
                 <Sidebar />
                 <Routes>
+                    <Route 
+                        path="/home"
+                        element={<HomePage />}
+                    />
                     <Route
                         path="/journals"
                         element={<JournalsPage journalList={journalList} />}
