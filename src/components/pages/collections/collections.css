@@ -33,7 +33,7 @@
 
 .collection-details-link:link,
 .collection-details-link:visited {
-    color: #551A8B;
+    color: #551a8b;
 }
 
 .collection-block {
@@ -82,7 +82,7 @@
 
 .collection-detail-top-row-buttons {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
 }
 
 .collection-detail-glance-info {
@@ -114,4 +114,19 @@
     margin-top: 20px;
     padding: 20px 10px;
     background-color: #fef;
+}
+
+@media (max-width: 767px) {
+    .collection-detail-top-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .collection-detail-top-row-buttons {
+        margin-top: 10px;
+    }
+
+    .collection-detail-glance-info {
+        justify-content: center;
+    }
 }
