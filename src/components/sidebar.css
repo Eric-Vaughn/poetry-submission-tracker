@@ -92,7 +92,8 @@
     }
 
     .sidebar-logo-container,
-    .sidebar-logo {
+    .sidebar-logo,
+    .sidebar-title {
         display: none;
     }
 
@@ -107,5 +108,12 @@
         align-items: center;
         text-align: center;
         margin: 0;
+    }
+}
+
+/* Portrait mobile */
+@media (max-width: 580px) {
+    .sidebar-title {
+        display: none;
     }
 }

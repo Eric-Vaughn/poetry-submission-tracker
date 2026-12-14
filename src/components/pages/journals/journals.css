@@ -245,3 +245,22 @@
         margin-top: 20px;
     }
 }
+
+/* Portrait mobile */
+@media (max-width: 580px) {
+    .add-journal-button {
+        margin: 10px auto;
+    }
+
+    .journal-name,
+    .journal-times-published,
+    .journal-status,
+    .journal-reading-period {
+        padding: 5px;
+    }
+
+    .journal-times-published,
+    .journal-reading-period {
+        text-align: center;
+    }
+}
