@@ -5,6 +5,7 @@
 }
 
 .sidebar-container {
+    order: -1; /* Places the sidebar on left visually, even though it's after <main> in the DOM */
     display: flex;
     min-height: 100vh;
 }
