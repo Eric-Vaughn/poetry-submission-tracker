@@ -10,6 +10,12 @@
 
 .footer-text-block {
     width: fit-content;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-text-block h4 {
+    align-self: center;
 }
 
 .footer-text-block ul {
