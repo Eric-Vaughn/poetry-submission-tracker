@@ -5,7 +5,6 @@
 }
 
 .sidebar-container {
-    order: -1; /* Places the sidebar on left visually, even though it's after <main> in the DOM */
     display: flex;
     min-height: 100vh;
 }
@@ -75,7 +74,7 @@
 
 @media (max-width: 767px) {
     .sidebar-container {
-        order: 0;
+        order: 1;
         bottom: 0;
         left: 0;
         right: 0;
