@@ -18,6 +18,55 @@ main {
     display: flex;
 }
 
+/* Common text styling */
+.text-block {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.text-block h1,
+.text-block h2,
+.text-block h3,
+.text-block h4,
+.text-block h5,
+.text-block h6 {
+    width: fit-content;
+    margin-top: 10px;
+    padding: 10px 30px;
+    border-radius: 16px;
+    text-align: center;
+    background-color: #edc8ff;
+}
+
+.text-block p {
+    margin: 1em 0em;
+    font-size: large;
+}
+
+@media (max-width: 767px) {
+    .text-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* Site-wide links */
+.normal-link:link,
+.normal-link:visited {
+    text-decoration: none;
+    font-style: italic;
+    color: #ad39fa;
+}
+
+.normal-link:hover,
+.normal-link:active {
+    text-decoration: underline;
+    font-style: normal;
+    color: #2c4ee6;
+}
+
 /* Common <form> styles */
 
 .form-item {

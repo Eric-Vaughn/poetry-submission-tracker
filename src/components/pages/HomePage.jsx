@@ -15,12 +15,13 @@ const HomePage = () => {
             <section className="text-block">
                 <h2>Getting started</h2>
                 <p>
-                    Use the sidebar on the left (or below, on moblie) to navigate to the{" "}
-                    <Link to="/journals" className="home-page-link">
+                    Use the sidebar on the left (or below, on moblie) to
+                    navigate to the{" "}
+                    <Link to="/journals" className="normal-link">
                         Journals
                     </Link>{" "}
                     page or the{" "}
-                    <Link to="/collections" className="home-page-link">
+                    <Link to="/collections" className="normal-link">
                         Collections
                     </Link>{" "}
                     page.
@@ -31,7 +32,7 @@ const HomePage = () => {
                 <h3>Journals page</h3>
                 <p>
                     From the{" "}
-                    <Link to="/journals" className="home-page-link">
+                    <Link to="/journals" className="normal-link">
                         Journals
                     </Link>{" "}
                     page, you can view a list of Literary Journals, Local
@@ -44,7 +45,7 @@ const HomePage = () => {
                 <h3>Collections page</h3>
                 <p>
                     From the{" "}
-                    <Link to="/collections" className="home-page-link">
+                    <Link to="/collections" className="normal-link">
                         Collections
                     </Link>{" "}
                     page, you can view and create Poem Collections. These
