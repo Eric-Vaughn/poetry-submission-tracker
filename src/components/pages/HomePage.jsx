@@ -39,7 +39,10 @@ const HomePage = () => {
                 <Link to="/collections" className="home-page-link">
                     Collections
                 </Link>{" "}
-                page, you can view and create Poem Collections. These collections store your submissions in batches, reflecting how most journals allow you to submit 2-3 or so poems per submission period. Click the "New collection" button to start collecting!
+                page, you can view and create Poem Collections. These
+                collections store your submissions in batches, reflecting how
+                most journals allow you to submit 2-3 or so poems per submission
+                period. Click the "New collection" button to start collecting!
             </p>
         </main>
     );
