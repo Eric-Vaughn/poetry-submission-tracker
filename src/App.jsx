@@ -1,5 +1,6 @@
 import "./App.css";
-import "./components/pages/homePage.css"
+import "./components/pages/homePage.css";
+import "./components/pages/aboutPage.css";
 import "./components/pages/journals/journals.css"
 import "./components/pages/collections/collections.css"
 import { Navigate, Route, Routes } from "react-router";
@@ -12,6 +13,7 @@ import mockJournalsList from "./mocks/JournalEntryMocks.json";
 import mockCollectionsList from "./mocks/CollectionEntryMocks.json";
 import CollectionDetailsPage from "./components/pages/collections/CollectionDetailsPage";
 import HomePage from "./components/pages/HomePage";
+import AboutPage from "./components/pages/AboutPage";
 
 function App() {
     const [journalList, setJournalList] = useState(mockJournalsList);
@@ -25,6 +27,10 @@ function App() {
                     <Route 
                         path="/home"
                         element={<HomePage />}
+                    />
+                    <Route 
+                    path="/about"
+                    element={<AboutPage />}
                     />
                     <Route
                         path="/journals"
