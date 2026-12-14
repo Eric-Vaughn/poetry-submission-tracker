@@ -228,3 +228,20 @@
     font-size: medium;
     font-weight: normal;
 }
+
+@media (max-width: 767px) {
+    .detail-heading-and-buttons-container {
+        flex-direction: column;
+    }
+
+    .heading h1 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .detail-top-row-button-container {
+        align-self: center;
+        justify-content: center;
+        margin-top: 20px;
+    }
+}
