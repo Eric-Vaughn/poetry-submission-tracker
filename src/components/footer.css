@@ -16,3 +16,9 @@
     list-style: none;
     text-align: center;
 }
+
+@media (max-width: 767px) {
+    .footer {
+        flex-direction: column;
+    }
+}

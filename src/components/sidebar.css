@@ -5,6 +5,7 @@
 }
 
 .sidebar-container {
+    order: -1; /* Places the sidebar on left visually, even though it's after <main> in the DOM */
     display: flex;
     min-height: 100vh;
 }
@@ -12,7 +13,6 @@
 .sidebar {
     width: 300px;
     background-color: #fef;
-
     display: flex;
     flex-direction: column;
     padding: 1rem 1rem;
@@ -64,4 +64,42 @@
     display: block;
     width: 100%;
     box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+    .sidebar-container {
+        order: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 50;
+        min-height: auto;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+        height: fit-content;
+        border: none;
+    }
+
+    .sidebar-logo-container,
+    .sidebar-logo {
+        display: none;
+    }
+
+    .sidebar nav {
+        width: 100%;
+    }
+
+    .nav-menu {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        text-align: center;
+        margin: 0;
+    }
 }

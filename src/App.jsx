@@ -23,7 +23,6 @@ function App() {
     return (
         <>
             <div className="app-page">
-                <Sidebar />
                 <Routes>
                     <Route path="/home" element={<HomePage />} />
                     <Route path="/about" element={<AboutPage />} />
@@ -61,6 +60,7 @@ function App() {
 
                     <Route path="*" element={<Navigate to="/home" />} />
                 </Routes>
+                <Sidebar />
             </div>
             <Footer />
         </>
