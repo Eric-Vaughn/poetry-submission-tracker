@@ -14,6 +14,10 @@ const Sidebar = () => {
                             <li className="nav-item">Home</li>
                         </NavLink>
 
+                        <NavLink className="nav-link" to="/about">
+                            <li className="nav-item">About</li>
+                        </NavLink>
+
                         <NavLink className="nav-link" to="/journals">
                             <li className="nav-item">Journals</li>
                         </NavLink>
