@@ -1,6 +1,6 @@
 import "./App.css";
-import "./components/pages/journals/journals.css"
-import "./components/pages/collections/collections.css"
+import "./components/pages/journals/journals.css";
+import "./components/pages/collections/collections.css";
 import { Navigate, Route, Routes } from "react-router";
 import { useState } from "react";
 import JournalsPage from "./components/pages/journals/JournalsPage";
@@ -23,14 +23,8 @@ function App() {
             <div className="app-page">
                 <Sidebar />
                 <Routes>
-                    <Route 
-                        path="/home"
-                        element={<HomePage />}
-                    />
-                    <Route 
-                    path="/about"
-                    element={<AboutPage />}
-                    />
+                    <Route path="/home" element={<HomePage />} />
+                    <Route path="/about" element={<AboutPage />} />
                     <Route
                         path="/journals"
                         element={<JournalsPage journalList={journalList} />}
@@ -65,8 +59,8 @@ function App() {
 
                     <Route path="*" element={<Navigate to="/home" />} />
                 </Routes>
-                <Footer />
             </div>
+            <Footer />
         </>
     );
 }
