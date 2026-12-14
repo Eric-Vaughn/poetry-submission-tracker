@@ -16,6 +16,7 @@ const Sidebar = () => {
                         />
                     </div>
                 </Link>
+                    <span className="sidebar-title">Poetry Submission Tracker</span>
                 <nav>
                     <ul className="nav-menu">
                         <NavLink className="nav-link" to="/home">
