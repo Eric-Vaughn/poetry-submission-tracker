@@ -31,6 +31,11 @@
     list-style: none;
 }
 
+.collection-details-link:link,
+.collection-details-link:visited {
+    color: #551A8B;
+}
+
 .collection-block {
     align-self: center;
 }
