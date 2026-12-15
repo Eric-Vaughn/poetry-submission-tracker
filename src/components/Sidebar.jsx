@@ -1,14 +1,15 @@
 import { Link, NavLink } from "react-router";
-import logo from "../assets/poetry-submission-tracker-logo-ai-generated.png";
 
 const Sidebar = () => {
+    const logoImgPath =
+        "images/poetry-submission-tracker-logo-ai-generated.png";
     return (
         <header className="sidebar-container">
             <aside className="sidebar">
                 <Link to="/home">
                     <div className="sidebar-logo-container">
                         <img
-                            src={logo}
+                            src={`${import.meta.env.BASE_URL}${logoImgPath}`}
                             alt="The Poetry Submission Tracker Logo"
                             width="1024"
                             height="1024"
@@ -16,7 +17,7 @@ const Sidebar = () => {
                         />
                     </div>
                 </Link>
-                    <span className="sidebar-title">Poetry Submission Tracker</span>
+                <span className="sidebar-title">Poetry Submission Tracker</span>
                 <nav>
                     <ul className="nav-menu">
                         <NavLink className="nav-link" to="/home">
